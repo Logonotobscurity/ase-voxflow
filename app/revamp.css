@@ -1053,3 +1053,25 @@ main {
   color: #000000 !important;
   font-weight: 560;
 }
+
+/* Flowing marquee between hero and content */
+.flow-marquee {
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  padding: 12px 0;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.flow-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: flowScroll 28s linear infinite;
+}
+@keyframes flowScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
