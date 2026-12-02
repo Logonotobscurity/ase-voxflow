@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './revamp.css';
 import { PwaRegister } from '@/components/PwaRegister';
+import { JsonLd, organizationLd, softwareLd } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: { default: 'Ase — Operational intelligence in motion', template: '%s · Ase' },
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#ffcc33' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<PwaRegister /></body></html>;
+  return <html lang="en"><body><JsonLd data={organizationLd} /><JsonLd data={softwareLd} />{children}<PwaRegister /></body></html>;
 }

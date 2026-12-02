@@ -63,8 +63,8 @@ export function PlatformOverview() {
           <div className="container platform-hero-grid">
             <div>
               <p className="eyebrow"><span className="eyebrow-dot" /> VOXFLOW platform</p>
-              <h1>Operational intelligence, from signal to outcome.</h1>
-              <p>Capture a workflow, make policy decisions visible and run deterministic demo handlers through one canonical contract. External systems remain fail-closed until adapters are verified.</p>
+              <h1>The graph is visible. The decision is still provisional.</h1>
+              <p>You can draw a vendor onboarding flow, submit a real intake, and watch a distinct approver decide. The record is durable only while the process lives. Production identity, managed database, and external fulfilment are still fail-closed. That boundary is intentional.</p>
               <div className="hero-actions"><Link href="/app/canvas" className="btn btn-dark">Build your first flow <ArrowRight size={16} /></Link><Link href="#platform-map" className="btn btn-light">Explore the system</Link></div>
             </div>
             <div className="platform-mini-map" aria-label="VOXFLOW platform layers">
