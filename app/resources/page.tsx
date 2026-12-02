@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
 
-export const metadata: Metadata = { title: 'Resources', description: 'Architecture references, demo paths and capability boundaries for Ase VOXFLOW.' };
+export const metadata: Metadata = { title: 'Resources', description: 'Research threads, architecture references, product demos, and capability boundaries for Ase VOXFLOW.' };
 
 const resources = [
   [BookOpen, 'Architecture overview', 'Review current workflow, control and delivery boundaries.', '/platform#architecture', 'REFERENCE'],
@@ -59,22 +59,22 @@ const executionSteps = [
   {
     number: '01',
     title: 'Define the proposal contract',
-    copy: 'Map PAL MeaningState and ActionProposal into a versioned, provider-neutral VOXFLOW intake schema. Preserve critical fields, confidence, evidence references, risk, provenance, and correlation IDs.',
+    copy: 'Define a dedicated, versioned proposal-ingest contract alongside the text-only AgentCommand API. Carry PAL proposal IDs, structured intent, typed entities and constraints, exact action payload, evidence references, confidence, language metadata, provenance, and an idempotency key.',
   },
   {
     number: '02',
     title: 'Make VOXFLOW the authority',
-    copy: 'Resolve tenant and actor identity inside Ase. Treat PAL workspace IDs, model output, and upstream approval status as untrusted input; re-run VOXFLOW capability and policy checks.',
+    copy: 'Resolve the Ase actor and tenant inside VOXFLOW, using an explicit verified mapping for PAL workspaces. Treat upstream workspace IDs, role claims, model output, and PAL approval status as untrusted; VOXFLOW re-evaluates capability and policy independently.',
   },
   {
     number: '03',
     title: 'Create a reviewable workflow',
-    copy: 'Convert only supported proposals into a draft workflow. Ambiguous or low-confidence critical fields request clarification; consequential actions stop for a distinct approver.',
+    copy: 'Convert supported proposals into draft workflows and VOXFLOW approval records. Ambiguous or low-confidence critical fields trigger clarification; consequential actions stop for a distinct approver. No executor runs at proposal intake.',
   },
   {
     number: '04',
     title: 'Prove the bridge before expanding',
-    copy: 'Test schema conformance, tenant isolation, replay/idempotency, audit and failure paths with fixtures. Then run PAL language-pair benchmarks before claiming multilingual accuracy or enabling external execution.',
+    copy: 'Test contract conformance, tenant isolation, replay/idempotency, provenance, event/outbox atomicity, and failure paths with fixtures. Run PAL language-pair benchmarks before making accuracy claims or enabling external execution.',
   },
 ] as const;
 
@@ -134,7 +134,7 @@ export default function ResourcesPage() {
           ))}
         </div>
         <p className="lede" style={{ marginTop: 24 }}>
-          <strong>Boundary to preserve:</strong> PAL interprets and proposes; VOXFLOW independently authenticates, validates, authorizes, records, and governs execution. A PAL approval must never silently become VOXFLOW authorization.
+          <strong>Boundary to preserve:</strong> PAL supplies speech, meaning, evidence, and a candidate action proposal. VOXFLOW is the system of record for Ase identity, tenant scope, final policy, approval, execution, and verification. PAL's internal approval is evidence only; it must never silently authorize a VOXFLOW action.
         </p>
       </div>
     </section>
