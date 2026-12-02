@@ -49,7 +49,8 @@ The whole path above is a research and integration direction. The current VOXFLO
 - /app/vendor-onboarding — Structured intake
 - /app/approvals — Approver inbox
 - /app/canvas — Workflow editor
-- /company — Builder profile and page map
+- /company — Builder profile, research threads and page map
+- /resources — Research portfolio, architecture path and capability boundaries
 - /marketplace — Demo starting patterns
 - /pages — Full route directory
 
