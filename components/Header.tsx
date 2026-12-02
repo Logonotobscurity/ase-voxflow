@@ -15,7 +15,7 @@ import {
   Factory,
   LayoutDashboard,
   Menu,
-  Mic2,
+  AudioLines,
   Network,
   Store,
   Upload,
@@ -99,7 +99,7 @@ export function Header() {
                 <div className="drop-title">Build and operate</div>
                 <Link className="drop-item" href="/platform" role="menuitem"><span className="drop-icon"><LayoutDashboard size={17} /></span><span><strong>Platform overview</strong><span>See how the complete operating layer fits together.</span></span></Link>
                 <Link className="drop-item" href="/app/canvas" role="menuitem"><span className="drop-icon"><Network size={17} /></span><span><strong>Visual Canvas</strong><span>Design and run canonical demo workflow graphs.</span></span></Link>
-                <Link className="drop-item" href="/app/voice" role="menuitem"><span className="drop-icon"><Mic2 size={17} /></span><span><strong>Voice Studio</strong><span>Prototype multilingual, action-bound agents.</span></span></Link>
+                <Link className="drop-item" href="/app/voice" role="menuitem"><span className="drop-icon"><AudioLines size={17} /></span><span><strong>Voice Studio</strong><span>Prototype multilingual, action-bound agents.</span></span></Link>
                 <Link className="drop-item" href="/app/vendor-onboarding" role="menuitem"><span className="drop-icon"><BriefcaseBusiness size={17} /></span><span><strong>Vendor Onboarding</strong><span>Structured intake and approval for new vendors.</span></span></Link>
                 <Link className="drop-item" href="/app/vendors" role="menuitem"><span className="drop-icon"><BriefcaseBusiness size={17} /></span><span><strong>Vendor Operations</strong><span>Explore sample registration, purchasing, risk and performance UI.</span></span></Link>
               </div>
@@ -151,7 +151,7 @@ export function Header() {
             <Link href="/app/canvas">Visual Canvas <Network size={17} /></Link>
             <Link href="/app/vendor-onboarding">Vendor onboarding <BriefcaseBusiness size={17} /></Link>
             <Link href="/app/approvals">Approver inbox <ChevronRight size={17} /></Link>
-            <Link href="/app/voice">Voice Studio <Mic2 size={17} /></Link>
+            <Link href="/app/voice">Voice Studio <AudioLines size={17} /></Link>
             <Link href="/app/vendors">Vendor Operations <BriefcaseBusiness size={17} /></Link>
             <Link href="/solutions">Solutions <Zap size={17} /></Link>
             <Link href="/marketplace">Marketplace <Blocks size={17} /></Link>

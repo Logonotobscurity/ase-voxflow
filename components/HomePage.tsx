@@ -12,7 +12,7 @@ import {
   CirclePlay,
   GitBranch,
   Landmark,
-  Mic2,
+  AudioLines,
   PackageCheck,
   Pause,
   Play,
@@ -150,7 +150,7 @@ export function HomePage() {
               <Fade className="system-diagram-wrap"><AseSystemDiagram /></Fade>
               <div className="system-principles">
                 {[
-                  ['01', 'Capture the process', 'Start with an illustrative voice request, an event-shaped trigger or a curated demo blueprint.', Mic2],
+                  ['01', 'Capture the process', 'Start with an illustrative voice request, an event-shaped trigger or a curated demo blueprint.', AudioLines],
                   ['02', 'Make decisions inspectable', 'Conditions, approval gates and proposed tool or agent steps remain visible; each save versions the workflow.', GitBranch],
                   ['03', 'Run with control', 'Validate and run deterministic demo handlers, then stop explicitly when human approval is required.', ShieldCheck],
                 ].map(([n, title, copy, Icon], index) => (
@@ -213,7 +213,7 @@ export function HomePage() {
                 <div className="console-top"><span className="status-line"><i className="live-dot" /> Scripted sample · English (Nigeria)</span><span className="tag tag-amber">DEMO</span></div>
                 <div className="spectrum">{spectrum.map((h, i) => <span key={i} style={{ '--h': `${h}px`, '--i': i } as React.CSSProperties} />)}</div>
                 <div className="transcript"><span className="transcript-label">Example transcript</span><p>“Find preferred packaging suppliers in Port Harcourt, check risk, then route a ₦2.5 million approval.”<i className="cursor" /></p></div>
-                <div className="console-actions"><button className="mic-orb" aria-label="Audio replay is not connected" disabled><Mic2 size={23} /></button></div>
+                <div className="console-actions"><button className="mic-orb" aria-label="Audio replay is not connected" disabled><AudioLines size={23} /></button></div>
                 <div className="voice-capabilities"><div className="mini-cap"><strong>Accent target</strong><span>Provider performance is not yet verified.</span></div><div className="mini-cap"><strong>Offline target</strong><span>Queue transport is not yet integrated.</span></div><div className="mini-cap"><strong>Action-bound</strong><span>Server commands remain governed proposals.</span></div></div>
               </div>
             </Fade>
