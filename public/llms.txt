@@ -6,14 +6,25 @@
 
 - A builder fills a vendor onboarding form (legal name, local identifiers such as CAC/TIN, spend, notes).
 - The system creates a workflow that pauses at a human-approval node.
-- A different signed-in actor approves or rejects once.
-- The requester reloads the execution and sees the durable decision and history.
+- A different demo actor approves or rejects once.
+- The requester reloads the execution and sees the decision and history while the demo process remains available.
+- The command proposal API accepts text or an already-transcribed voice transcript; it does not perform speech recognition.
 
 ## What it does not do (current demo)
 
+- Live microphone capture, audio transcription, or validated multilingual speech and intent recognition.
 - Production identity (sessions are demo cookies or headers).
-- Durable multi-tenant storage (memory mode is process-local; Postgres path is wired but requires a provisioned database).
+- Durable production storage (memory mode is process-local; the Postgres path requires a provisioned database and production verification).
 - External fulfilment, payments, or verified connector success.
+
+## Research direction (not shipped)
+
+- **PAL:** language and pattern research for interpreting Pidgin, Yorùbá, Hausa, Igbo, and code-switched expressions as structured action proposals.
+- **MIMO:** multi-intent, multi-output research; one utterance may yield several separate proposals for human review.
+- **Oro:** research into spoken interaction and routing voice into a visible, editable workflow graph.
+- **LOG_ON Agent OS:** the broader accountable-agent architecture and approval-gated action model informing the platform.
+
+These are research and product threads, not integrations or current runtime capabilities.
 
 ## Key pages
 
