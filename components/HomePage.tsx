@@ -108,10 +108,10 @@ export function HomePage() {
                 <span>Interactive preview</span> Ase · VOXFLOW <ChevronRight size={13} />
               </motion.div>
               <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }}>
-                Say it in your language. Ase turns it into a flow.
+                Building toward voice-to-action in the languages your team already uses.
               </motion.h1>
               <p>
-                Speak in English, Pidgin, Yorùbá, Hausa, Igbo, Kiswahili or the language you work in. Ase captures the intent and drafts a workflow you can edit, approve, and share. Today the exercisable path is a vendor request that pauses for a distinct approver. Voice-to-action is the goal; the approval record is the current proof.
+                Ase is being developed to turn intent expressed in English, Pidgin, Yorùbá, Hausa, Igbo, Kiswahili and other languages into editable workflow proposals. The current exercisable path begins with a structured vendor request, pauses for a distinct approver, and records the decision. Live speech capture and validated multilingual speech or intent recognition are not connected yet.
               </p>
               <div className="hero-actions">
                 <Link href="/app/vendor-onboarding" className="btn btn-dark">Start with a vendor request <ArrowRight size={16} /></Link>
@@ -212,7 +212,7 @@ export function HomePage() {
             <Fade>
               <p className="eyebrow"><span className="eyebrow-dot" /> Voice-first by design</p>
               <h2 className="h2">Model natural commands.<br />Review precise proposals.</h2>
-              <p className="lede">This demo shows the intended multilingual interaction and governed command flow. Speech providers, accent performance and offline transport remain unverified.</p>
+              <p className="lede">This is a visual concept for the intended multilingual interaction, not a live voice demo. Speech capture, transcription providers, language-specific intent recognition, accent performance and offline transport are not connected or verified.</p>
               <div className="language-list" aria-label="Target language previews">{['English', 'Kiswahili', 'Yorùbá', 'Hausa', 'Amharic', 'isiZulu', 'French', 'Portuguese'].map((x) => <span className="lang" key={x}>{x}</span>)}</div>
               <Link className="text-link" href="/app/voice">Open Voice Studio <ArrowRight size={15} /></Link>
             </Fade>
