@@ -1,5 +1,7 @@
 [build]
-  command = "npm run build"
+  # Runs Prisma migrate deploy when DATABASE_URL is set (Netlify Database or external Postgres).
+  # Falls back to generate-only for memory/demo deploys that have no database.
+  command = "npm run db:generate && ( [ -n "$DATABASE_URL" ] && npm run db:migrate:deploy || true ) && npm run build"
   publish = ".next"
 
 [build.environment]

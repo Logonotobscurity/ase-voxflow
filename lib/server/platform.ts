@@ -84,6 +84,7 @@ export function getPlatform(): PlatformApplication {
   let ports: PlatformPorts;
   let persistence: PlatformApplication['persistence'];
 
+  // Audit P0.3 — postgres mode requires DATABASE_URL and never falls back to memory.
   if (persistenceMode === 'postgres') {
     const prisma = getPrismaClient();
     const persistencePorts = createPrismaPersistencePorts(prisma);
