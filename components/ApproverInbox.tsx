@@ -82,6 +82,11 @@ export function ApproverInbox() {
             <div><strong>{a.id}</strong> · {a.resourceType}</div>
             <div style={{ fontSize: 14, color: '#333' }}>Requested by {a.requestedBy} · {a.requestedAt}</div>
             {a.reason && <div style={{ marginTop: 4 }}>{a.reason}</div>}
+            {a.metadata && Object.keys(a.metadata).length > 0 && (
+              <pre style={{ fontSize: 12, background: '#f6f6f6', padding: 8, borderRadius: 4, marginTop: 6, overflow: 'auto' }}>
+                {JSON.stringify(a.metadata, null, 2)}
+              </pre>
+            )}
             <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
               <button disabled={acting === a.id} onClick={() => void decide(a.id, 'APPROVED')}>Approve</button>
               <button disabled={acting === a.id} onClick={() => void decide(a.id, 'REJECTED')}>Reject</button>

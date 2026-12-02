@@ -99,7 +99,12 @@ export class WorkflowRunner {
             status: 'REQUESTED',
             requestedBy: request.context.actorId,
             reason: decision.reason,
-            metadata: { nodeId: node.id, nodeType: node.type, workflowId: workflow.id },
+            metadata: {
+              nodeId: node.id,
+              nodeType: node.type,
+              workflowId: workflow.id,
+              inputSummary: request.input ?? {},
+            },
             requestedAt: now,
           });
           await this.ports.approvals.save(approval);
