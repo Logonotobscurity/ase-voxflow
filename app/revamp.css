@@ -101,11 +101,12 @@ body {
 .nav-inner { gap: 24px; }
 .brand { color: inherit; gap: 10px; }
 .brand-mark {
-  width: 32px; height: 32px; border: 2px solid currentColor; border-radius: 5px;
-  background: transparent; box-shadow: none; transform: rotate(45deg);
+  width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 4px;
+  background: transparent; box-shadow: none; transform: none;
+  display: grid; place-items: center;
 }
-.brand-mark::before { left: 8px; right: 8px; top: 8px; height: 2px; background: currentColor; box-shadow: 0 6px 0 currentColor; transform: rotate(-45deg); }
-.brand-mark::after { width: 6px; height: 6px; left: 11px; top: 11px; background: currentColor; transform: rotate(-45deg); }
+.brand-mark::before { content: ""; width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: 1px; background: transparent; transform: none; box-shadow: none; }
+.brand-mark::after { display: none; }
 .brand-name { font-size: 18px; letter-spacing: -.03em; }
 .brand-platform { color: inherit; opacity: .66; font-family: ui-monospace, "SFMono-Regular", monospace; font-size: 8px; }
 .nav-links { gap: 2px; }
@@ -224,7 +225,7 @@ body {
 .spectrum span { background: var(--primary); box-shadow: none; border-radius: 1px; }
 .transcript { border: 1px solid #777268; border-radius: 6px; background: #2c2b27; }
 .transcript-label { color: var(--primary); font-family: ui-monospace, monospace; }
-.mic-orb { color: var(--ink); background: var(--primary); box-shadow: 0 0 0 8px rgba(255,204,51,.16); }
+.mic-orb { color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 50%; width: 56px; height: 56px; display: grid; place-items: center; box-shadow: none; }
 .voice-capabilities { gap: 8px; }
 .mini-cap { border: 1px solid #777268; border-radius: 5px; background: #2c2b27; }
 .mini-cap span { color: #b9b2a5; }
