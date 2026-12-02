@@ -63,8 +63,8 @@ export function PlatformOverview() {
           <div className="container platform-hero-grid">
             <div>
               <p className="eyebrow"><span className="eyebrow-dot" /> VOXFLOW platform</p>
-              <h1>The graph is visible. The decision is still provisional.</h1>
-              <p>You can draw a vendor onboarding flow, submit a real intake, and watch a distinct approver decide. The record is durable only while the process lives. Production identity, managed database, and external fulfilment are still fail-closed. That boundary is intentional.</p>
+              <h1>Voice becomes a graph. The decision stays visible.</h1>
+              <p>Describe the work in the language you use. Ase drafts a workflow graph you can edit. A distinct approver decides. The record is durable only while the process lives. Voice providers, local NLP accuracy, production identity, and external fulfilment remain fail-closed. That boundary is intentional.</p>
               <div className="hero-actions"><Link href="/app/canvas" className="btn btn-dark">Build your first flow <ArrowRight size={16} /></Link><Link href="#platform-map" className="btn btn-light">Explore the system</Link></div>
             </div>
             <div className="platform-mini-map" aria-label="VOXFLOW platform layers">

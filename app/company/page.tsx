@@ -30,8 +30,8 @@ export default function CompanyPage() {
         <section className="page-hero">
           <div className="container">
             <p className="eyebrow"><span className="eyebrow-dot" /> About Ase</p>
-            <h1>Oluwamayowa Adebola Logo built the demo. The pages show the work.</h1>
-            <p>This is the preamble. The pages are arranged so a visitor can see the approval loop, understand what is real, and know what is still a preview.</p>
+            <h1>Voice to action, in the language you already use.</h1>
+            <p>Ase is built so a person can speak intent in English, Pidgin, Yorùbá, Hausa, Igbo or another African language and turn it into a workflow. The current proof is a vendor request that a distinct approver decides. Designing and templating flows for others is the marketplace goal. Production voice, durable storage, and external fulfilment are still fail-closed.</p>
             <div className="hero-actions">
               <Link className="btn btn-dark" href="/app/vendor-onboarding">Start vendor onboarding <ArrowRight size={15} /></Link>
               <Link className="btn btn-light" href="/pages">See all pages</Link>
