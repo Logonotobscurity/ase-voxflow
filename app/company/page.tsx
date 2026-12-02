@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Globe2, HeartHandshake, Lightbulb, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Globe2, HeartHandshake, Lightbulb, MapPin, ShieldCheck, User, Workflow, Link2, Play } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
 
-export const metadata: Metadata = { title: 'Company', description: 'Ase is built around African operating contexts. The current demo proves the approval loop; it does not yet prove durable multi-tenant production.' };
+export const metadata: Metadata = {
+  title: 'Company',
+  description: 'Rhonda built the Ase VOXFLOW demo. This page explains who did the work, how the pages link, and what each demo actually proves.',
+};
 
 const values = [
   [Globe2, 'Context over convention', 'Built around local terminology, currencies, networks and operating models.'],
@@ -14,16 +17,145 @@ const values = [
   [Lightbulb, 'Practical ambition', 'Start with a bounded workflow path, then require evidence before expanding scope.'],
 ] as const;
 
+const pageMap = [
+  ['/', 'Home', 'Tension framing of the visible approval vs. durable production gap.'],
+  ['/platform', 'Platform', 'What the graph, bounded execution, and fail-closed boundaries currently prove.'],
+  ['/app/vendor-onboarding', 'Vendor onboarding', 'Structured intake (CAC/TIN etc.) that creates a real approval record.'],
+  ['/app/approvals', 'Approver inbox', 'Distinct approver decides; requester sees the durable outcome.'],
+  ['/app/canvas', 'Visual canvas', 'Edit and run a workflow graph. Unique IDs; pauses at human approval.'],
+  ['/marketplace', 'Marketplace', 'Curated starting points. Each opens a demo that seeds the canvas.'],
+  ['/solutions', 'Solutions', 'Industry patterns as questions, not installed integrations.'],
+  ['/resources', 'Resources', 'Architecture notes and capability boundaries.'],
+  ['/pages', 'All pages', 'Directory of every route.'],
+];
+
 export default function CompanyPage() {
-  return <><Header /><main>
-    <section className="page-hero"><div className="container"><p className="eyebrow"><span className="eyebrow-dot" /> About Ase</p><h1>We make intelligence operational.</h1><p>Ase is building the workflow layer for ambitious African businesses—where voice, process and enterprise systems become one reliable operating fabric.</p><div className="hero-actions"><a className="btn btn-dark" href="mailto:hello@ase.africa">Work with us <ArrowRight size={15} /></a><Link className="btn btn-light" href="/platform">See the platform</Link></div></div></section>
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="page-hero">
+          <div className="container">
+            <p className="eyebrow"><span className="eyebrow-dot" /> About Ase</p>
+            <h1>Rhonda built the demo. The pages show the work.</h1>
+            <p>This is the preamble. The pages are arranged so a visitor can see the approval loop, understand what is real, and know what is still a preview.</p>
+            <div className="hero-actions">
+              <Link className="btn btn-dark" href="/app/vendor-onboarding">Start vendor onboarding <ArrowRight size={15} /></Link>
+              <Link className="btn btn-light" href="/pages">See all pages</Link>
+            </div>
+          </div>
+        </section>
 
-    <section className="section section-paper"><div className="container"><div className="market-split"><div><p className="eyebrow"><span className="eyebrow-dot" /> Our purpose</p><h2 className="h2">Technology that understands the work.</h2></div><p className="lede">Most automation assumes stable connectivity, imported terminology and technical operators. Ase starts elsewhere: the best systems meet people where they are and adapt to how their businesses actually run.</p></div><div className="card-grid" style={{marginTop:60}}>{values.map(([Icon, title, copy], index) => <article className="value-card" key={title}><span className="card-card-number">{String(index + 1).padStart(2, '0')}</span><span className="card-icon"><Icon size={20} /></span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
+        <section className="section section-paper">
+          <div className="container">
+            <div className="market-split">
+              <div>
+                <p className="eyebrow"><span className="eyebrow-dot" /> Who did the work</p>
+                <h2 className="h2">Rhonda</h2>
+                <p className="lede">Product, design system, workflow canvas, vendor onboarding intake, approver inbox, and the copy that names the gap between a visible decision and a durable production system.</p>
+                <p style={{ marginTop: 12, color: 'var(--muted)', fontSize: 14 }}>Based in Lagos. X: @Rhonda_cakez</p>
+              </div>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <span className="card-icon"><User size={20} /></span>
+                <h3>What the demo proves</h3>
+                <ul style={{ margin: '12px 0 0', paddingLeft: 18, fontSize: 14, lineHeight: 1.6 }}>
+                  <li>A builder can submit a structured vendor request.</li>
+                  <li>A different actor can approve or reject it.</li>
+                  <li>The requester can see the decision and history.</li>
+                  <li>The graph, intake, and approval are inspectable.</li>
+                </ul>
+                <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)' }}>It does not yet prove production identity, durable multi-tenant storage, or external fulfilment.</p>
+              </article>
+            </div>
+          </div>
+        </section>
 
-    <section className="section section-ink"><div className="container"><div className="section-head"><div><p className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> Built close to the work</p><h2 className="h2">African context.<br />Global engineering.</h2></div><p className="lede">Our product decisions begin with the environments where teams operate—across languages, infrastructure realities and fast-changing markets.</p></div><div className="location-grid">{[
-      ['Port Harcourt', 'Operations and energy context'], ['Lagos', 'Product and commercial systems'], ['Nairobi', 'East African market intelligence'], ['Johannesburg', 'Enterprise and regional scale'],
-    ].map(([city, focus], index) => <article key={city}><MapPin size={19} /><span>{String(index + 1).padStart(2, '0')}</span><h3>{city}</h3><p>{focus}</p></article>)}</div></div></section>
+        <section className="section">
+          <div className="container">
+            <p className="eyebrow"><span className="eyebrow-dot" /> How the pages link</p>
+            <h2 className="h2">From preamble to the loop.</h2>
+            <div className="card-grid" style={{ marginTop: 32 }}>
+              {pageMap.map(([href, title, copy]) => (
+                <article className="value-card" key={href} style={{ minHeight: 'auto' }}>
+                  <span className="card-icon"><Link2 size={18} /></span>
+                  <h3><Link href={href}>{title}</Link></h3>
+                  <p>{copy}</p>
+                  <Link className="text-link" href={href}>Open {title} <ArrowRight size={14} /></Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-    <section className="section section-amber closing-section"><div className="container"><p className="eyebrow"><span className="eyebrow-dot" /> Build with us</p><h2 className="h2">Bring an important operation.<br />Leave with a visible path.</h2><p className="lede">Whether you are deploying, integrating or joining the team, start with the work that needs to move.</p><div className="hero-actions"><a className="btn btn-dark" href="mailto:hello@ase.africa">Start a conversation <ArrowRight size={15} /></a><Link className="btn btn-light" href="/app/canvas">Open Visual Canvas</Link></div></div></section>
-  </main><Footer /><ChatWidget /></>;
+        <section className="section section-paper">
+          <div className="container">
+            <p className="eyebrow"><span className="eyebrow-dot" /> Demo functionalities</p>
+            <h2 className="h2">What each demo surface does.</h2>
+            <div className="card-grid" style={{ marginTop: 32, gridTemplateColumns: '1fr 1fr' }}>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <span className="card-icon"><Workflow size={18} /></span>
+                <h3>Canvas demo</h3>
+                <p>Edit nodes, save a unique workflow, run it. It pauses at a human-approval node and returns an approvalId. Open the approver inbox to decide.</p>
+                <Link className="text-link" href="/app/canvas">Open canvas <ArrowRight size={14} /></Link>
+              </article>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <span className="card-icon"><Play size={18} /></span>
+                <h3>Marketplace demos</h3>
+                <p>Each listing is a starting pattern. Clicking it opens a popup that explains what the demo seeds and what it does not claim. Then it opens the canvas with that template.</p>
+                <Link className="text-link" href="/marketplace">Browse marketplace <ArrowRight size={14} /></Link>
+              </article>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <span className="card-icon"><User size={18} /></span>
+                <h3>Vendor onboarding</h3>
+                <p>Structured form with local identifiers. Submit creates a workflow that pauses for a distinct approver. Session switcher lets you be Ada or the Approver in the browser.</p>
+                <Link className="text-link" href="/app/vendor-onboarding">Start onboarding <ArrowRight size={14} /></Link>
+              </article>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <span className="card-icon"><ShieldCheck size={18} /></span>
+                <h3>Approver inbox</h3>
+                <p>Lists pending approvals with the vendor context. Approve or reject once. The requester reloads the execution to see the durable outcome.</p>
+                <Link className="text-link" href="/app/approvals">Open inbox <ArrowRight size={14} /></Link>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-ink">
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <p className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> Built close to the work</p>
+                <h2 className="h2">African context.<br />Global engineering.</h2>
+              </div>
+              <p className="lede">Product decisions begin with the environments where teams operate—across languages, infrastructure realities and fast-changing markets.</p>
+            </div>
+            <div className="location-grid">
+              {[
+                ['Port Harcourt', 'Operations and energy context'],
+                ['Lagos', 'Product and commercial systems'],
+                ['Nairobi', 'East African market intelligence'],
+                ['Johannesburg', 'Enterprise and regional scale'],
+              ].map(([city, focus], index) => (
+                <article key={city}><MapPin size={19} /><span>{String(index + 1).padStart(2, '0')}</span><h3>{city}</h3><p>{focus}</p></article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-amber closing-section">
+          <div className="container">
+            <p className="eyebrow"><span className="eyebrow-dot" /> Next</p>
+            <h2 className="h2">See the loop, then the gap.</h2>
+            <p className="lede">Start at vendor onboarding. Decide in the inbox. The rest of the site is the map of what that loop sits inside.</p>
+            <div className="hero-actions">
+              <Link className="btn btn-dark" href="/app/vendor-onboarding">Start the loop <ArrowRight size={15} /></Link>
+              <Link className="btn btn-light" href="/platform">Read the platform boundaries</Link>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <ChatWidget />
+    </>
+  );
 }
