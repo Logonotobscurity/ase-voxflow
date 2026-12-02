@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
 
-export const metadata: Metadata = { title: 'Resources' };
+export const metadata: Metadata = { title: 'Resources', description: 'Architecture references, demo paths and capability boundaries for Ase VOXFLOW.' };
 
 const resources = [
   [BookOpen, 'Architecture overview', 'Review current workflow, control and delivery boundaries.', '/platform#architecture', 'REFERENCE'],

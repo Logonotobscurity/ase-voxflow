@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
 
-export const metadata: Metadata = { title: 'Company' };
+export const metadata: Metadata = { title: 'Company', description: 'Ase is built around African operating contexts. The current demo proves the approval loop; it does not yet prove durable multi-tenant production.' };
 
 const values = [
   [Globe2, 'Context over convention', 'Built around local terminology, currencies, networks and operating models.'],

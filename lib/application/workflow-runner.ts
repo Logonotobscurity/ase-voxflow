@@ -3,6 +3,7 @@ import { PlatformError, asPlatformError } from '../domain/errors';
 import { createDomainEvent, createId } from '../domain/events';
 import { evaluateWorkflowNodePolicy, roleAllows, type ActorContext } from '../domain/policy';
 import {
+  HumanApprovalSchema,
   WorkflowExecutionSchema,
   type NodeExecutionResult,
   type Workflow,
@@ -87,6 +88,34 @@ export class WorkflowRunner {
             nodeType: node.type,
             reason: decision.reason,
           }, request.context);
+
+          // Create an actionable HumanApproval record so a distinct approver can decide.
+          const now = new Date().toISOString();
+          const approval = HumanApprovalSchema.parse({
+            id: createId('appr'),
+            tenantId: request.context.tenantId,
+            resourceType: 'workflow_execution',
+            resourceId: execution.id,
+            status: 'REQUESTED',
+            requestedBy: request.context.actorId,
+            reason: decision.reason,
+            metadata: {
+              nodeId: node.id,
+              nodeType: node.type,
+              workflowId: workflow.id,
+              inputSummary: request.input ?? {},
+            },
+            requestedAt: now,
+          });
+          await this.ports.approvals.save(approval);
+
+          // Surface the approval id so the caller (and later the approver inbox) can act on it.
+          const last = execution.nodeResults[execution.nodeResults.length - 1];
+          if (last && last.status === 'WAITING_APPROVAL') {
+            last.output = { ...(typeof last.output === 'object' && last.output ? last.output as Record<string, unknown> : {}), approvalId: approval.id };
+            execution = await this.updateExecution(execution, { nodeResults: execution.nodeResults });
+          }
+
           return { execution, evidence };
         }
 
@@ -184,6 +213,81 @@ export class WorkflowRunner {
       }
     }
     throw asPlatformError(lastError);
+  }
+
+
+  /**
+   * Resume a workflow execution that is WAITING_APPROVAL after a distinct
+   * approver has decided the linked HumanApproval.
+   * For the pilot, approval is treated as the terminal decision: approved
+   * executions complete; rejected executions fail. Remaining graph nodes
+   * after the approval node are not executed in this minimal path.
+   */
+  async resumeAfterApproval(request: {
+    executionId: string;
+    approvalId: string;
+    decision: 'APPROVED' | 'REJECTED';
+    reason: string;
+    context: ActorContext;
+  }): Promise<WorkflowRunResult> {
+    const execution = await this.ports.executions.findById(request.context.tenantId, request.executionId);
+    if (!execution) throw new PlatformError('NOT_FOUND', `Execution ${request.executionId} was not found.`);
+    if (execution.status !== 'WAITING_APPROVAL') {
+      throw new PlatformError('CONFLICT', `Execution ${execution.id} is not waiting for approval.`);
+    }
+
+    const approval = await this.ports.approvals.findById(request.context.tenantId, request.approvalId);
+    if (!approval || approval.resourceType !== 'workflow_execution' || approval.resourceId !== execution.id) {
+      throw new PlatformError('NOT_FOUND', 'Matching workflow approval was not found.');
+    }
+    if (approval.status !== 'REQUESTED') {
+      throw new PlatformError('CONFLICT', `Approval has already reached ${approval.status}.`);
+    }
+    if (approval.requestedBy === request.context.actorId) {
+      throw new PlatformError('AUTHORIZATION_DENIED', 'Requesters cannot decide their own workflow approvals.');
+    }
+
+    const now = new Date().toISOString();
+    const updatedApproval = HumanApprovalSchema.parse({
+      ...approval,
+      status: request.decision,
+      decidedBy: request.context.actorId,
+      reason: request.reason,
+      decidedAt: now,
+    });
+    await this.ports.approvals.save(updatedApproval);
+
+    const finalStatus = request.decision === 'APPROVED' ? 'COMPLETED' : 'FAILED';
+    const nodeResultStatus = request.decision === 'APPROVED' ? 'COMPLETED' : 'FAILED';
+    const updatedNodeResults = execution.nodeResults.map((r) => {
+      if (r.status !== 'WAITING_APPROVAL') return r;
+      const prior = (r.output && typeof r.output === 'object') ? r.output as Record<string, unknown> : {};
+      return {
+        ...r,
+        status: nodeResultStatus as NodeExecutionResult['status'],
+        output: { ...prior, decision: request.decision, reason: request.reason },
+        completedAt: now,
+      };
+    });
+
+    const updated = await this.updateExecution(execution, {
+      status: finalStatus,
+      nodeResults: updatedNodeResults,
+      completedAt: now,
+    });
+
+    const workflow = await this.ports.workflows.findById(request.context.tenantId, execution.workflowId);
+    if (!workflow) throw new PlatformError('NOT_FOUND', `Workflow ${execution.workflowId} was not found.`);
+
+    await this.emit(
+      request.decision === 'APPROVED' ? 'workflow.execution.completed' : 'workflow.execution.failed',
+      workflow,
+      updated,
+      { approvalId: approval.id, decision: request.decision, reason: request.reason },
+      request.context,
+    );
+
+    return { execution: updated, evidence: [] };
   }
 
   private async updateExecution(

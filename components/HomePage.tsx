@@ -107,10 +107,10 @@ export function HomePage() {
                 <span>Interactive preview</span> Ase · VOXFLOW <ChevronRight size={13} />
               </motion.div>
               <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }}>
-                Turn voice, systems, and teams into one automation fabric.
+                Most tools hide the approval. Ase makes it the product.
               </motion.h1>
               <p>
-                Describe a process and Ase assembles triggers, conditions, and integrations in a visual canvas built for African business intelligence—so every handoff can be inspected before it moves.
+                You can describe a vendor request and watch it pause for a distinct approver. You cannot yet prove the decision survives a restart. That gap is the work. The canvas shows every handoff; the approval record is the only outcome that counts.
               </p>
               <div className="hero-actions">
                 <Link href="/app/canvas" className="btn btn-dark">Build a workflow <ArrowRight size={16} /></Link>

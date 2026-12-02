@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/LegalPage';
 
-export const metadata: Metadata = { title: 'Privacy' };
+export const metadata: Metadata = { title: 'Privacy', description: 'Preview privacy practices for the Ase VOXFLOW demonstration. Production controls require a separate agreement.' };
 
 export default function PrivacyPage() {
   return <LegalPage eyebrow="Trust centre" title="Privacy that follows the work." intro="This page records design principles for the Ase product preview. It is not a certification, production guarantee or substitute for signed customer terms." sections={[

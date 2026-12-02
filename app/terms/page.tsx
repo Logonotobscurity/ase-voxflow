@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/LegalPage';
 
-export const metadata: Metadata = { title: 'Terms' };
+export const metadata: Metadata = { title: 'Terms', description: 'Preview terms for use of the Ase VOXFLOW demonstration.' };
 
 export default function TermsPage() {
   return <LegalPage eyebrow="Trust centre" title="Clear terms for shared work." intro="These concise preview terms explain the expected use of Ase and VOXFLOW while the service remains in demonstration scope." sections={[

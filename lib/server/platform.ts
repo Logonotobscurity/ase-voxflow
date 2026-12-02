@@ -22,6 +22,7 @@ import { EmptyMcpServerRegistry, NoopAvatarSessionAdapter } from '../infrastruct
 import {
   BearerTokenIdentityVerifier,
   DemoHeaderIdentityVerifier,
+  SessionCookieIdentityVerifier,
 } from '../infrastructure/identity-verifiers';
 import {
   DefaultOutboxDispatchConfig,
@@ -57,6 +58,22 @@ export type PlatformApplication = {
   stopOutboxDispatcherLoop: () => void;
 };
 
+
+function seedDemoMemberships(tenantMembers: import('../application/ports').TenantMembershipRepository) {
+  const demoSeeds = [
+    { tenantId: 'tenant_demo', actorId: 'actor_ada', role: 'BUILDER' as const },
+    { tenantId: 'tenant_demo', actorId: 'actor_approver', role: 'APPROVER' as const },
+    { tenantId: 'tenant_route_test', actorId: 'actor_route_test', role: 'BUILDER' as const },
+    { tenantId: 'tenant_route_test', actorId: 'actor_approver_test', role: 'APPROVER' as const },
+    { tenantId: 'tenant_smoke', actorId: 'actor_builder', role: 'BUILDER' as const },
+    { tenantId: 'tenant_smoke', actorId: 'actor_approver', role: 'APPROVER' as const },
+  ];
+  for (const membership of demoSeeds) {
+    // In-memory upsert is effectively sync; fire-and-forget is safe for demo bootstrap.
+    void tenantMembers.upsert(membership);
+  }
+}
+
 const globalPlatform = globalThis as unknown as { asePlatform?: PlatformApplication };
 
 export function getPlatform(): PlatformApplication {
@@ -68,6 +85,7 @@ export function getPlatform(): PlatformApplication {
   let ports: PlatformPorts;
   let persistence: PlatformApplication['persistence'];
 
+  // Audit P0.3 — postgres mode requires DATABASE_URL and never falls back to memory.
   if (persistenceMode === 'postgres') {
     const prisma = getPrismaClient();
     const persistencePorts = createPrismaPersistencePorts(prisma);
@@ -88,13 +106,17 @@ export function getPlatform(): PlatformApplication {
       tenantMembers,
     };
     persistence = 'ephemeral-memory';
+    if (runtimeMode === 'demo') {
+      // Audit P0.1 — seed isolated demo identities so canvas, smoke, and route tests can reconcile.
+      seedDemoMemberships(tenantMembers);
+    }
   } else {
     throw new PlatformError('CONFIGURATION_ERROR', `Unsupported ASE_PERSISTENCE_MODE: ${persistenceMode}.`);
   }
 
   // Audit §1 — identity verifier selection.
   if (runtimeMode === 'demo') {
-    ports.identity = new DemoHeaderIdentityVerifier();
+    ports.identity = new SessionCookieIdentityVerifier(); // demo: cookie preferred, headers still accepted for tests
   } else {
     const token = process.env.ASE_PROD_BEARER_TOKEN;
     if (!token) {

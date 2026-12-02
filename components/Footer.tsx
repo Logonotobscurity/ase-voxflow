@@ -3,8 +3,8 @@ import { ArrowUpRight } from 'lucide-react';
 import { Brand } from './Brand';
 
 const groups = [
-  { title: 'Platform', links: [['Overview', '/platform'], ['Visual Canvas', '/app/canvas'], ['Voice Studio', '/app/voice'], ['Vendor Operations', '/app/vendors']] },
-  { title: 'Discover', links: [['Solutions', '/solutions'], ['Marketplace', '/marketplace'], ['Resources', '/resources'], ['Company', '/company']] },
+  { title: 'Platform', links: [['Overview', '/platform'], ['Visual Canvas', '/app/canvas'], ['Vendor Onboarding', '/app/vendor-onboarding'], ['Approver Inbox', '/app/approvals'], ['Voice Studio', '/app/voice'], ['Vendor Operations', '/app/vendors']] },
+  { title: 'Discover', links: [['Solutions', '/solutions'], ['Marketplace', '/marketplace'], ['Resources', '/resources'], ['Pages', '/pages'], ['Company', '/company']] },
   { title: 'Trust', links: [['Security', '/security'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['System status', '/resources']] },
   { title: 'Start', links: [['Build a workflow', '/app/canvas'], ['Explore agents', '/marketplace'], ['Talk to us', 'mailto:hello@ase.africa'], ['Creator programme', '/company']] },
 ];

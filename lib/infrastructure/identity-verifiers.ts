@@ -204,3 +204,67 @@ export async function reconcileActorContext(
     environment: identity.claimedEnvironment,
   };
 }
+
+/**
+ * Session-cookie verifier for the demo pilot path.
+ *
+ * Issues and reads a signed (HMAC) session cookie so a browser user
+ * can become a known demo actor without spoofing headers. Still only
+ * active in demo mode; production continues to require the bearer
+ * verifier until a real IdP is wired.
+ */
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+const SESSION_COOKIE = 'ase_session';
+const SESSION_SECRET = process.env.ASE_SESSION_SECRET ?? 'demo-session-secret-change-me-32chars';
+
+function sign(payload: string): string {
+  return createHmac('sha256', SESSION_SECRET).update(payload).digest('hex');
+}
+
+export function createSessionCookie(actorId: string, tenantId: string, role: string): string {
+  const body = `${actorId}|${tenantId}|${role}|${Date.now()}`;
+  const sig = sign(body);
+  return `${SESSION_COOKIE}=${Buffer.from(`${body}.${sig}`).toString('base64url')}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400`;
+}
+
+export function readSessionFromCookie(cookieHeader: string | null): { actorId: string; tenantId: string; role: string } | null {
+  if (!cookieHeader) return null;
+  const match = cookieHeader.split(';').map(s => s.trim()).find(s => s.startsWith(`${SESSION_COOKIE}=`));
+  if (!match) return null;
+  try {
+    const raw = Buffer.from(match.slice(SESSION_COOKIE.length + 1), 'base64url').toString();
+    const [body, sig] = raw.split('.');
+    if (!body || !sig || sign(body) !== sig) return null;
+    const [actorId, tenantId, role] = body.split('|');
+    if (!actorId || !tenantId || !role) return null;
+    return { actorId, tenantId, role };
+  } catch {
+    return null;
+  }
+}
+
+export class SessionCookieIdentityVerifier implements IdentityVerifier {
+  async verify(request: { headers: Headers }): Promise<VerifiedIdentity> {
+    if (process.env.ASE_RUNTIME_MODE !== 'demo') {
+      throw new PlatformError('CONFIGURATION_ERROR', 'SessionCookieIdentityVerifier is demo-only.');
+    }
+    const session = readSessionFromCookie(request.headers.get('cookie'));
+    if (!session) {
+      // Fall back to header demo path for tests and scripts
+      const actorId = request.headers.get('x-ase-actor-id') ?? 'actor_ada';
+      const claimedTenantId = request.headers.get('x-ase-tenant-id') ?? 'tenant_demo';
+      const claimedRole = TenantRoleSchema.parse(request.headers.get('x-ase-role') ?? 'BUILDER');
+      return { kind: 'demo', subject: `demo:${actorId}`, actorId, claimedTenantId, claimedRole, claimedEnvironment: 'demo' };
+    }
+    const claimedRole = TenantRoleSchema.parse(session.role);
+    return {
+      kind: 'demo',
+      subject: `session:${session.actorId}`,
+      actorId: session.actorId,
+      claimedTenantId: session.tenantId,
+      claimedRole,
+      claimedEnvironment: 'demo',
+    };
+  }
+}

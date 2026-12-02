@@ -81,3 +81,14 @@ This runs ESLint, strict TypeScript, Vitest and the optimized Next.js build. As 
 **Production demo:** [https://ase-voxflow.netlify.app](https://ase-voxflow.netlify.app)
 
 The repository includes `netlify.toml` for Netlify’s Next.js/OpenNext runtime. The production site currently runs the explicitly ephemeral demo/memory configuration; it is not a durable production backend. Before enabling real production operations, provide trusted identity verification, provision PostgreSQL from the verified migrations, rerun the command path against PostgreSQL, configure secret management, and implement a monitored outbox dispatcher.
+
+## Durable persistence (Netlify Database or external Postgres)
+
+1. Provision a Postgres database (Netlify Database or any PostgreSQL 16+).
+2. Set `DATABASE_URL` in the Netlify site environment.
+3. Set `ASE_PERSISTENCE_MODE=postgres` and `ASE_RUNTIME_MODE=demo` (or a non-demo mode once identity is ready).
+4. The build command runs `prisma migrate deploy` when `DATABASE_URL` is present.
+5. Confirm with `GET /api/v1/health` — `durable: true` means the PostgreSQL path is active.
+6. Do not set `ASE_PERSISTENCE_MODE=postgres` without `DATABASE_URL`; the platform throws rather than falling back to memory.
+
+Memory mode remains available for local demo only and is lost on restart.

@@ -16,7 +16,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
 
-export const metadata: Metadata = { title: 'Solutions' };
+export const metadata: Metadata = { title: 'Solutions', description: 'Industry patterns are starting points, not installed integrations. Use them to surface the approval and handoff questions your operation already has.' };
 
 const industries = [
   ['Financial Services', Banknote, 'Explore a workflow concept for KYC, credit decisions, reconciliations and regulatory reporting.', 'financial-services'],
