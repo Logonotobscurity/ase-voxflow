@@ -147,10 +147,13 @@ export function Header() {
         <nav id="mobile-navigation" className="mobile-sheet" aria-label="Mobile navigation">
           <Link href="/platform">Platform overview <ChevronRight size={17} /></Link>
           <Link href="/app/canvas">Visual Canvas <Network size={17} /></Link>
+          <Link href="/app/vendor-onboarding">Vendor onboarding <BriefcaseBusiness size={17} /></Link>
+          <Link href="/app/approvals">Approver inbox <ChevronRight size={17} /></Link>
           <Link href="/app/voice">Voice Studio <Mic2 size={17} /></Link>
           <Link href="/app/vendors">Vendor Operations <BriefcaseBusiness size={17} /></Link>
           <Link href="/solutions">Solutions <Zap size={17} /></Link>
           <Link href="/marketplace">Marketplace <Blocks size={17} /></Link>
+          <Link href="/pages">All pages <ChevronRight size={17} /></Link>
           <Link href="/resources">Resources <ChevronRight size={17} /></Link>
           <Link href="/company">Company <ChevronRight size={17} /></Link>
           <div className="mobile-actions"><Link className="btn btn-light" href="/platform">See platform</Link><Link className="btn btn-dark" href="/app/canvas">Open canvas</Link></div>
