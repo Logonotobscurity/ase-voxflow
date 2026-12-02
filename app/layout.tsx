@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './revamp.css';
 import { PwaRegister } from '@/components/PwaRegister';
-import { JsonLd, organizationLd, softwareLd } from '@/components/JsonLd';
+import { JsonLd, organizationLd, softwareLd, faqLd } from '@/components/JsonLd';
+import { WebVitals } from '@/components/WebVitals';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ase-voxflow.netlify.app'),
@@ -29,5 +30,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#ffcc33' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><JsonLd data={organizationLd} /><JsonLd data={softwareLd} />{children}<PwaRegister /></body></html>;
+  return <html lang="en"><body><JsonLd data={organizationLd} /><JsonLd data={softwareLd} /><JsonLd data={faqLd} /><WebVitals />{children}<PwaRegister /></body></html>;
 }
