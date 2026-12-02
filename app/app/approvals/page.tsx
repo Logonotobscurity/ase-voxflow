@@ -6,7 +6,7 @@ import { ApproverInbox } from '@/components/ApproverInbox';
 
 export const metadata: Metadata = {
   title: 'Approver inbox',
-  description: 'Review and decide pending workflow approvals for vendor onboarding and other requests.',
+  description: 'Review pending workflow requests in the configured demo environment. Production authentication and durable multi-tenant storage are not demonstrated.',
 };
 
 export default function ApprovalsPage() {
