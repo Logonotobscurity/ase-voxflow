@@ -108,13 +108,13 @@ export function HomePage() {
                 <span>Interactive preview</span> Ase · VOXFLOW <ChevronRight size={13} />
               </motion.div>
               <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }}>
-                Most tools hide the approval. Ase makes it the product.
+                Say it in your language. Ase turns it into a flow.
               </motion.h1>
               <p>
-                You can describe a vendor request and watch it pause for a distinct approver. You cannot yet prove the decision survives a restart. That gap is the work. The canvas shows every handoff; the approval record is the only outcome that counts.
+                Speak in English, Pidgin, Yorùbá, Hausa, Igbo, Kiswahili or the language you work in. Ase captures the intent and drafts a workflow you can edit, approve, and share. Today the exercisable path is a vendor request that pauses for a distinct approver. Voice-to-action is the goal; the approval record is the current proof.
               </p>
               <div className="hero-actions">
-                <Link href="/app/canvas" className="btn btn-dark">Build a workflow <ArrowRight size={16} /></Link>
+                <Link href="/app/vendor-onboarding" className="btn btn-dark">Start with a vendor request <ArrowRight size={16} /></Link>
                 <a href="#live-workflow" className="btn btn-light"><CirclePlay size={16} /> Try the demo</a>
               </div>
               <div className="hero-note" aria-label="Product preview boundaries">
@@ -133,8 +133,8 @@ export function HomePage() {
 
         <div className="flow-marquee" aria-hidden="true">
           <div className="flow-track">
-            <span>Submit request</span><span>→</span><span>Pause for approval</span><span>→</span><span>Distinct approver decides</span><span>→</span><span>Durable record</span><span>→</span>
-            <span>Submit request</span><span>→</span><span>Pause for approval</span><span>→</span><span>Distinct approver decides</span><span>→</span><span>Durable record</span><span>→</span>
+            <span>Speak intent</span><span>→</span><span>Draft flow</span><span>→</span><span>Approver decides</span><span>→</span><span>Record and share</span><span>→</span>
+            <span>Speak intent</span><span>→</span><span>Draft flow</span><span>→</span><span>Approver decides</span><span>→</span><span>Record and share</span><span>→</span>
           </div>
         </div>
         <section className="proof-strip" aria-label="Product capability summary">
