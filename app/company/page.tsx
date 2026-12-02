@@ -115,7 +115,7 @@ export default function CompanyPage() {
         </section>
 
 
-        <section className="section section-paper">
+        <section className="section section-paper" id="research-threads">
           <div className="container">
             <p className="eyebrow"><span className="eyebrow-dot" /> Research threads</p>
             <h2 className="h2">Voice to action is the through-line.</h2>
