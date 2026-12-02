@@ -7,7 +7,7 @@ import { ChatWidget } from '@/components/ChatWidget';
 
 export const metadata: Metadata = {
   title: 'Company',
-  description: 'Rhonda built the Ase VOXFLOW demo. This page explains who did the work, how the pages link, and what each demo actually proves.',
+  description: 'Oluwamayowa Adebola Logo (LOG_ON) developed the Ase VOXFLOW demo. This page explains who did the work, how the pages link, and what each demo actually proves.',
 };
 
 const values = [
@@ -37,7 +37,7 @@ export default function CompanyPage() {
         <section className="page-hero">
           <div className="container">
             <p className="eyebrow"><span className="eyebrow-dot" /> About Ase</p>
-            <h1>Rhonda built the demo. The pages show the work.</h1>
+            <h1>Oluwamayowa Adebola Logo built the demo. The pages show the work.</h1>
             <p>This is the preamble. The pages are arranged so a visitor can see the approval loop, understand what is real, and know what is still a preview.</p>
             <div className="hero-actions">
               <Link className="btn btn-dark" href="/app/vendor-onboarding">Start vendor onboarding <ArrowRight size={15} /></Link>
@@ -51,13 +51,14 @@ export default function CompanyPage() {
             <div className="market-split">
               <div>
                 <p className="eyebrow"><span className="eyebrow-dot" /> Who did the work</p>
-                <h2 className="h2">Rhonda</h2>
-                <p className="lede">Product, design system, workflow canvas, vendor onboarding intake, approver inbox, and the copy that names the gap between a visible decision and a durable production system.</p>
-                <p style={{ marginTop: 12, color: 'var(--muted)', fontSize: 14 }}>Based in Lagos. X: @Rhonda_cakez</p>
+                <h2 className="h2">Oluwamayowa Adebola Logo</h2>
+                <p className="lede">Founder of LOG_ON AI Solution Agency. Applied AI and agentic systems engineer. Developed the Ase VOXFLOW canvas, vendor onboarding intake, approver inbox, session identity, and the copy that names the gap between a visible decision and a durable production system.</p>
+                <p style={{ marginTop: 12, color: 'var(--muted)', fontSize: 14 }}>Nigeria · GitHub: <a href="https://github.com/Logonotobscurity" style={{ textDecoration: 'underline' }}>github.com/Logonotobscurity</a></p>
+                <p style={{ marginTop: 8, fontSize: 13, lineHeight: 1.5 }}>Background in applied AI systems, agentic workflows, AI assurance, and IT operations. The VOXFLOW work applies that practice: explicit approval gates, traceable decisions, and fail-closed boundaries until adapters are verified.</p>
               </div>
               <article className="value-card" style={{ minHeight: 'auto' }}>
                 <span className="card-icon"><User size={20} /></span>
-                <h3>What the demo proves</h3>
+                <h3>What this demo proves</h3>
                 <ul style={{ margin: '12px 0 0', paddingLeft: 18, fontSize: 14, lineHeight: 1.6 }}>
                   <li>A builder can submit a structured vendor request.</li>
                   <li>A different actor can approve or reject it.</li>
