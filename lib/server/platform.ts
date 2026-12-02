@@ -22,6 +22,7 @@ import { EmptyMcpServerRegistry, NoopAvatarSessionAdapter } from '../infrastruct
 import {
   BearerTokenIdentityVerifier,
   DemoHeaderIdentityVerifier,
+  SessionCookieIdentityVerifier,
 } from '../infrastructure/identity-verifiers';
 import {
   DefaultOutboxDispatchConfig,
@@ -115,7 +116,7 @@ export function getPlatform(): PlatformApplication {
 
   // Audit §1 — identity verifier selection.
   if (runtimeMode === 'demo') {
-    ports.identity = new DemoHeaderIdentityVerifier();
+    ports.identity = new SessionCookieIdentityVerifier(); // demo: cookie preferred, headers still accepted for tests
   } else {
     const token = process.env.ASE_PROD_BEARER_TOKEN;
     if (!token) {
