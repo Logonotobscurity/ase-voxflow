@@ -31,7 +31,7 @@ export default function CompanyPage() {
           <div className="container">
             <p className="eyebrow"><span className="eyebrow-dot" /> About Ase</p>
             <h1>Voice to action, in the language you already use.</h1>
-            <p>Ase is built so a person can speak intent in English, Pidgin, Yorùbá, Hausa, Igbo or another African language and turn it into a workflow. The current proof is a vendor request that a distinct approver decides. Designing and templating flows for others is the marketplace goal. Production voice, durable storage, and external fulfilment are still fail-closed.</p>
+            <p>Ase is being developed toward workflows that can accept intent expressed in English, Pidgin, Yorùbá, Hausa, Igbo, and other African languages. This multilingual voice capability is a research direction, not a shipped integration. The current executable proof is narrower: a structured vendor request, a distinct approver, and an inspectable decision record. Live speech capture, multilingual speech or intent recognition, durable production identity and storage, and external fulfilment are not connected. Designing and sharing reusable flows is the marketplace direction.</p>
             <div className="hero-actions">
               <Link className="btn btn-dark" href="/app/vendor-onboarding">Start vendor onboarding <ArrowRight size={15} /></Link>
               <Link className="btn btn-light" href="/pages">See all pages</Link>
