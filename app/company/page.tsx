@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
 
-export const metadata: Metadata = { title: 'Company' };
+export const metadata: Metadata = { title: 'Company', description: 'Purpose, principles and regional operating context for Ase VOXFLOW.' };
 
 const values = [
   [Globe2, 'Context over convention', 'Built around local terminology, currencies, networks and operating models.'],

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/LegalPage';
 
-export const metadata: Metadata = { title: 'Security' };
+export const metadata: Metadata = { title: 'Security', description: 'Current security boundaries and responsible disclosure for the Ase VOXFLOW demo.' };
 
 export default function SecurityPage() {
   return <LegalPage eyebrow="Trust centre" title="Control is part of the flow." intro="This page distinguishes controls present in the preview from production security work that still requires a verified deployment." sections={[

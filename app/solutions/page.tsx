@@ -16,7 +16,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
 
-export const metadata: Metadata = { title: 'Solutions' };
+export const metadata: Metadata = { title: 'Solutions', description: 'Illustrative industry starting points for financial services, logistics, healthcare and other African operations workflows.' };
 
 const industries = [
   ['Financial Services', Banknote, 'Explore a workflow concept for KYC, credit decisions, reconciliations and regulatory reporting.', 'financial-services'],
