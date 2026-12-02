@@ -779,3 +779,64 @@ body {
   .sync-status.is-live i,.sync-signal.is-moving i,.sync-wave i,.demo-node.is-run-active,.chat-panel,.chat-backdrop { animation: none !important; }
   .sync-flow-line i,.workflow-canvas-inner,.workflow-run-status > span i { transition: none; }
 }
+
+/* Contrast: never white text on yellow/primary */
+.btn-primary,
+.btn-amber,
+.tag-amber,
+.tag-purple,
+.tag-cyan,
+.tag-orange,
+.hero,
+.page-hero,
+.site-nav,
+.nav-link,
+.drop-item,
+.mobile-sheet,
+.mobile-sheet a,
+[class*="primary"] {
+  color: var(--ink);
+}
+.btn-primary,
+.btn-amber {
+  color: var(--ink) !important;
+  background: var(--primary);
+}
+.btn-primary:hover,
+.btn-amber:hover {
+  color: var(--ink) !important;
+  background: #ffd85c;
+}
+
+/* Mobile menu stacking — keep sheet above page content and fixed widgets */
+.site-nav { z-index: 100; overflow: visible; }
+.nav-dropdown { z-index: 120; }
+.mobile-sheet {
+  z-index: 110;
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  background: var(--paper);
+  overflow: auto;
+  box-shadow: 0 12px 40px rgba(34,34,31,.18);
+}
+.mobile-sheet a { color: var(--ink); }
+.mobile-actions { position: sticky; bottom: 0; background: var(--paper); }
+
+/* Prevent dropdowns from being clipped by ancestors */
+.nav-menu { position: relative; overflow: visible; }
+.nav-inner { overflow: visible; }
+
+/* Responsive safety for forms and grids */
+@media (max-width: 800px) {
+  .nav-dropdown { position: fixed; top: calc(var(--nav-h) + 8px); left: 8px; right: 8px; width: auto; }
+  .nav-dropdown.wide { width: auto; grid-template-columns: 1fr; }
+  .vendor-form, .inbox-list { padding: 0 .75rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+}
+@media (max-width: 560px) {
+  .mobile-actions { grid-template-columns: 1fr; }
+  .stats-ribbon, .kpi-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .solution-card { min-height: auto; }
+}
