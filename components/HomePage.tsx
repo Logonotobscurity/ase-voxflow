@@ -31,6 +31,7 @@ import { ChatWidget } from './ChatWidget';
 import { VideoPreview } from './VideoPreview';
 import { AseSystemDiagram } from './AseSystemDiagram';
 import { LandingSyncDemo } from './LandingSyncDemo';
+import { WaitlistForm } from './WaitlistForm';
 
 const Fade = ({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) => (
   <motion.div
@@ -129,6 +130,13 @@ export function HomePage() {
           </div>
         </section>
 
+
+        <div className="flow-marquee" aria-hidden="true">
+          <div className="flow-track">
+            <span>Submit request</span><span>→</span><span>Pause for approval</span><span>→</span><span>Distinct approver decides</span><span>→</span><span>Durable record</span><span>→</span>
+            <span>Submit request</span><span>→</span><span>Pause for approval</span><span>→</span><span>Distinct approver decides</span><span>→</span><span>Durable record</span><span>→</span>
+          </div>
+        </div>
         <section className="proof-strip" aria-label="Product capability summary">
           <div className="container proof-inner">
             <p>One operating layer for teams building across African markets.</p>
@@ -257,6 +265,16 @@ export function HomePage() {
           </div>
         </section>
 
+
+        <section className="section section-amber">
+          <div className="container">
+            <p className="eyebrow"><span className="eyebrow-dot" /> Early access</p>
+            <h2 className="h2">See the loop before it is durable.</h2>
+            <p className="lede">Join the waitlist for a guided walkthrough, or tell us you want to partner. We will follow up with the current boundary and the next slice.</p>
+            <div style={{ marginTop: 24 }}><WaitlistForm intent="waitlist" /></div>
+            <div style={{ marginTop: 12 }}><WaitlistForm intent="partner" /></div>
+          </div>
+        </section>
         <section className="section section-ink closing-section">
           <div className="container">
             <Fade>
