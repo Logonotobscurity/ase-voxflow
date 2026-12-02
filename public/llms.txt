@@ -19,7 +19,7 @@
 
 ## Research and product work (not shipped as a VOXFLOW pipeline)
 
-- **PAL — Pattern and Language Layer:** a research prototype exploring code-switched meaning, especially Yorùbá and Nigerian Pidgin, and how utterances can be grounded into structured candidate actions with entities, constraints, evidence and uncertainty. The repository exists; execution adapters are mock implementations and end-to-end language-pair benchmark results are not yet published.
+- **PAL — Pattern and Language Layer:** a research prototype exploring code-switched meaning, especially Yorùbá and Nigerian Pidgin, and how utterances can be grounded into structured candidate actions with entities, constraints, evidence and uncertainty. The strongest reported PAL demonstration has been English–Swahili, with performance varying by language pair. Execution adapters are mock implementations and end-to-end benchmark results are not yet published; Yorùbá and Nigerian Pidgin remain important research focus areas.
   - Repository: https://github.com/Logonotobscurity/pal
 - **Sahara CodeSwitch / wwhisper:** speech and transcription experimentation for mixed-language input, language boundaries and transcript hypotheses. These artefacts do not establish a live transcription provider, verified speech error rates or production speech capture in VOXFLOW.
   - Repository: https://github.com/Logonotobscurity/wwhisper
