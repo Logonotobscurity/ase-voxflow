@@ -38,6 +38,17 @@ export function VendorOnboarding() {
   const [feedback, setFeedback] = useState('Fill the intake, then submit for approval.');
   const [executionId, setExecutionId] = useState<string | null>(null);
   const [approvalId, setApprovalId] = useState<string | null>(null);
+  const [aiHint, setAiHint] = useState('');
+
+  function applyCountryHints(country: string) {
+    const hints: Record<string, string> = {
+      Nigeria: 'Nigeria: use CAC registration number + FIRS TIN. Expected documents include Certificate of Incorporation.',
+      Kenya: 'Kenya: use Registrar of Companies certificate + KRA PIN. Directors need individual PINs.',
+      Ghana: 'Ghana: Registrar-General certificate + GRA TIN. GIPC registration may apply for foreign investors.',
+      'South Africa': 'South Africa: CIPC certificate + SARS tax reference.',
+    };
+    setAiHint(hints[country] || 'Provide local registration and tax identifiers for the selected country.');
+  }
 
   function update<K extends keyof Intake>(key: K, value: Intake[K]) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -111,7 +122,7 @@ export function VendorOnboarding() {
   }
 
   return (
-    <div style={{ maxWidth: 680, margin: '1.5rem auto', padding: '0 1rem', fontFamily: 'system-ui' }}>
+    <div className="vendor-form" style={{ fontFamily: 'system-ui' }}>
       <h1 style={{ fontSize: 22, marginBottom: 4 }}>Vendor onboarding</h1>
       <p style={{ color: '#555', marginBottom: 16, fontSize: 14 }}>
         Structured intake for a new vendor. Submits a durable workflow that pauses for a distinct approver.
@@ -122,7 +133,7 @@ export function VendorOnboarding() {
         <label>Legal name <input className="field" value={form.legalName} onChange={(e) => update('legalName', e.target.value)} required /></label>
         <label>Trading name <input className="field" value={form.tradingName} onChange={(e) => update('tradingName', e.target.value)} /></label>
         <label>Country
-          <select className="field" value={form.country} onChange={(e) => update('country', e.target.value)}>
+          <select className="field" value={form.country} onChange={(e) => { update('country', e.target.value); applyCountryHints(e.target.value); }}>
             <option>Nigeria</option>
             <option>Kenya</option>
             <option>Ghana</option>
@@ -149,6 +160,7 @@ export function VendorOnboarding() {
         <label>Notes <textarea className="field" rows={3} value={form.notes} onChange={(e) => update('notes', e.target.value)} /></label>
       </div>
 
+      {aiHint && <p style={{ fontSize: 13, background: '#f0f7ff', padding: 8, borderRadius: 6 }}><strong>AI hint:</strong> {aiHint}</p>}
       <div style={{ marginTop: 16, display: 'flex', gap: 8, alignItems: 'center' }}>
         <button className="btn btn-primary" disabled={status === 'saving'} onClick={() => void submit()}>
           {status === 'saving' ? 'Submitting…' : 'Submit for approval'}

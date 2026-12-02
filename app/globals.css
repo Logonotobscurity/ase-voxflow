@@ -268,3 +268,27 @@ img, svg { display: block; max-width: 100%; }
   .container{width:calc(100% - 24px)}.hero-actions .btn{width:100%}.hero-note{flex-wrap:wrap}.hero-visual{min-height:410px}.orb-stage{width:310px;height:310px;top:15px}.orb{inset:52px}.orbit{inset:18px}.integration-chip{width:40px;height:40px;border-radius:11px;font-size:9px}.snippet-card{bottom:0;width:205px}.ai-card{right:0;bottom:40px;width:170px}.card-grid{grid-template-columns:1fr}.value-card{min-height:auto}.value-card .card-icon{margin-bottom:25px}.voice-capabilities{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.kpi:last-child{display:none}.vendor-row{grid-template-columns:1.4fr .7fr .5fr}.vendor-row>*:nth-child(3){display:none}.journey{grid-template-columns:1fr}.market-card-grid{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr 1fr;gap:30px}.footer-brand{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column;gap:8px}.catalog{grid-template-columns:1fr}.solutions-grid{grid-template-columns:1fr}.filter-bar{top:64px}.search-wide{display:none}.modal-features{grid-template-columns:1fr}.modal-actions{flex-direction:column}.chat-panel{right:14px;bottom:80px}.chat-launcher{right:14px;bottom:14px}.video-preview{left:14px;bottom:14px}.personality-preview{min-height:365px}.aura{inset:20px 10px 90px}.app-header .btn span{display:none}.workflow-info strong{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.canvas-topbar{left:8px;right:8px;transform:none}.command-review{padding:20px}.palette-grid{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Vendor onboarding and inbox responsiveness */
+.vendor-form, .inbox-list {
+  max-width: 680px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+.vendor-form label, .inbox-item {
+  display: block;
+  margin-bottom: 10px;
+}
+.vendor-form input, .vendor-form select, .vendor-form textarea, .field {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px; /* prevents iOS zoom */
+}
+@media (max-width: 600px) {
+  .vendor-form, .inbox-list { padding: 0 0.75rem; }
+  .vendor-form h1, .inbox-list h1 { font-size: 1.4rem; }
+  .btn { min-height: 44px; }
+}

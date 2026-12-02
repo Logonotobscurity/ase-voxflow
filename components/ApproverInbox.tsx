@@ -67,7 +67,7 @@ export function ApproverInbox() {
   }
 
   return (
-    <div style={{ maxWidth: 720, margin: '2rem auto', padding: '0 1rem', fontFamily: 'system-ui' }}>
+    <div className="inbox-list" style={{ fontFamily: 'system-ui' }}>
       <h1 style={{ fontSize: 24, marginBottom: 8 }}>Approver inbox</h1>
       <p style={{ color: '#555', marginBottom: 16 }}>
         Pending workflow approvals for tenant_demo. Decisions are durable and visible to the requester after reload.

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /app/approvals
+
+Sitemap: https://ase-voxflow.netlify.app/sitemap.xml

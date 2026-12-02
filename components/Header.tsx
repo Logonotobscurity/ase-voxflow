@@ -122,7 +122,8 @@ export function Header() {
                   <div className="drop-title">Discover</div>
                   <Link className="drop-item" href="/marketplace" role="menuitem"><span className="drop-icon"><Store size={17} /></span><span><strong>Explore all solutions</strong><span>Agents, connectors and workflow blueprints.</span></span></Link>
                   <Link className="drop-item" href="/solutions" role="menuitem"><span className="drop-icon"><Factory size={17} /></span><span><strong>Industry solutions</strong><span>Start with patterns shaped for your sector.</span></span></Link>
-                  <Link className="drop-item" href="/resources" role="menuitem"><span className="drop-icon"><Users size={17} /></span><span><strong>Builder resources</strong><span>Guides, documentation and community.</span></span></Link>
+                  <Link className="drop-item" href="/pages" role="menuitem"><span className="drop-icon"><LayoutDashboard size={17} /></span><span><strong>Pages</strong><span>Full route directory.</span></span></Link>
+                <Link className="drop-item" href="/resources" role="menuitem"><span className="drop-icon"><Users size={17} /></span><span><strong>Builder resources</strong><span>Guides, documentation and community.</span></span></Link>
                 </div>
                 <div>
                   <div className="drop-title">Create</div>
