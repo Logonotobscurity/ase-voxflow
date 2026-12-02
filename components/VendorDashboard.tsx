@@ -45,20 +45,20 @@ export function VendorDashboard() {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'ase-vendor-view.csv';
+    link.download = 'voxflow-sample-vendor-view.csv';
     link.click();
     URL.revokeObjectURL(url);
-    setNotice(`Exported ${list.length} sample vendor records.`);
+    setNotice(`Exported ${list.length} illustrative vendor records.`);
   }
 
   return <><Header /><main>
-    <section className="page-hero vendor-hero"><div className="container"><p className="eyebrow"><span className="eyebrow-dot" /> Business operations demo</p><h1>Vendor command centre.</h1><p>Explore sourcing, assessment and purchase-control interfaces with scripted sample records. No live vendor system is connected.</p><div className="hero-actions"><Link className="btn btn-dark" href="/app/canvas?template=vendor-registration">Design an intake flow</Link><Link className="btn btn-light" href="/app/voice">Open voice preview</Link></div></div></section>
+    <section className="page-hero vendor-hero"><div className="container"><p className="eyebrow"><span className="eyebrow-dot" /> Sample operations workspace</p><h1>See vendor operations from intake to risk review.</h1><p>Explore illustrative supplier records, performance, assessment and purchasing views. Metrics and profiles are sample data; no ERP, vendor registry, credit bureau or procurement system is connected.</p><div className="hero-actions"><Link className="btn btn-dark" href="/app/canvas?template=vendor-registration">Design an intake flow</Link><Link className="btn btn-light" href="/app/voice">Open voice preview</Link></div></div></section>
 
     <div className="filter-bar"><div className="container filters" role="tablist" aria-label="Vendor operations module">{tabs.map((item) => <button role="tab" aria-selected={tab === item} className={`filter-btn ${tab === item ? 'active' : ''}`} onClick={() => setTab(item)} key={item}>{item}</button>)}</div></div>
 
     <section className="section section-cream vendor-workspace"><div className="container">
       <div className="vendor-module-intro"><div><p className="eyebrow"><span className="eyebrow-dot" /> Active module</p><h2>{tab}</h2></div><p>{tabCopy[tab]}</p></div>
-      <p className="vendor-view-result">Illustrative metrics · not live business data</p><div className="kpi-grid vendor-kpis"><div className="kpi"><span>Sample active vendors</span><strong>284</strong><small>↑ 12 this month</small></div><div className="kpi"><span>On-time delivery</span><strong>94.2%</strong><small>↑ 2.8% quarter</small></div><div className="kpi"><span>Open PO value</span><strong>₦28.4m</strong><small>37 orders</small></div><div className="kpi"><span>At-risk vendors</span><strong>18</strong><small className="risk-copy">5 require action</small></div></div>
+      <p className="vendor-view-result">Illustrative metrics only · not live business data</p><div className="kpi-grid vendor-kpis"><div className="kpi"><span>Sample active vendors</span><strong>284</strong><small>↑ 12 this month</small></div><div className="kpi"><span>On-time delivery</span><strong>94.2%</strong><small>↑ 2.8% quarter</small></div><div className="kpi"><span>Open PO value</span><strong>₦28.4m</strong><small>37 orders</small></div><div className="kpi"><span>At-risk vendors</span><strong>18</strong><small className="risk-copy">5 require action</small></div></div>
 
       <div className="vendor-board"><div className="vendor-toolbar"><label className="vendor-search"><Search size={14} /><span className="sr-only">Search vendor records</span><input className="field" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search vendors, categories or cities…" /></label><button aria-pressed={riskOnly} className={`btn btn-ghost ${riskOnly ? 'active-filter' : ''}`} onClick={() => setRiskOnly((value) => !value)}><Filter size={14} /> {riskOnly ? 'Showing risks' : 'Risk filter'}</button><button className="btn btn-ghost" onClick={exportCsv} aria-label="Export current vendor view"><Download size={14} /> Export</button><Link className="btn btn-dark" href="/app/canvas?template=vendor-registration"><Plus size={14} /> Add vendor</Link></div>
         <p className="vendor-view-result" aria-live="polite">{notice || `${list.length} sample records in ${tab.toLowerCase()} view`}</p>
