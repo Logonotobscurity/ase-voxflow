@@ -42,3 +42,34 @@ export const softwareLd = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   creator: { '@type': 'Person', name: 'Oluwamayowa Adebola Logo' },
 };
+
+export const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What does Ase VOXFLOW do?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A builder submits a structured vendor request. A distinct approver approves or rejects it. The requester sees the durable decision and history. The approval record is the product.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is the current demo production-ready?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. The demo path is process-local. Production identity, durable multi-tenant storage, and external fulfilment remain fail-closed until verified.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Who built it?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Oluwamayowa Adebola Logo, founder of LOG_ON AI Solution Agency.',
+      },
+    },
+  ],
+};
