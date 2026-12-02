@@ -124,7 +124,7 @@ export default function CompanyPage() {
             <div className="card-grid" style={{ marginTop: 32 }}>
               <article className="value-card" style={{ minHeight: 'auto' }}>
                 <span className="tag tag-orange">PROTOTYPE REPOSITORY</span>
-                <h3>PAL · Pattern and Language Layer</h3>
+                <h3>PAL · Meaning-to-Action Intelligence</h3>
                 <p>PAL explores how meaning survives code-switching and local expression, with Yorùbá and Nigerian Pidgin as important focus areas. It aims to move beyond literal translation: preserve the utterance, identify context and entities, distinguish inference from certainty, and produce a structured candidate action.</p>
                 <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)' }}>The repository exists; its strongest reported demonstration has been English–Swahili, with variation by language pair. Execution adapters are mock implementations and end-to-end benchmark results are not yet published. Yorùbá and Nigerian Pidgin remain important research focus areas.</p>
                 <a className="text-link" href="https://github.com/Logonotobscurity/pal" target="_blank" rel="noreferrer">Inspect PAL <ArrowRight size={14} /></a>
@@ -155,7 +155,7 @@ export default function CompanyPage() {
               <article className="value-card" style={{ minHeight: 'auto' }}>
                 <span className="tag tag-purple">INTERACTION RESEARCH</span>
                 <h3>Oro · The spoken word as an interface</h3>
-                <p>Oro investigates how people express work naturally and how a system can show what it understood. The important interface is not just a microphone: it is a visible interpretation that the person can correct, shape into a workflow, and approve before execution.</p>
+                <p>Oro investigates how people express work naturally and how a system can show what it understood. The important interface is not just a microphone: it is a visible interpretation that the person can correct, shape into a workflow, and approve before execution. This supports the wider Companion & Action framing: a companion interface for expressing intent, paired with an action layer that remains visible and governed.</p>
                 <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)' }}>Live capture and voice-to-canvas interaction are not currently connected in Ase VOXFLOW.</p>
               </article>
 
@@ -184,7 +184,7 @@ export default function CompanyPage() {
               <article className="value-card" style={{ minHeight: 'auto' }}>
                 <span className="tag tag-cyan">APPLIED PRODUCT EXPERIMENTS</span>
                 <h3>MemoraBridge · GigPilot · GetUrgent2K</h3>
-                <p>Adjacent product work explores cross-assistant memory and retrieval, task and workforce coordination, marketplace mechanics, and urgent service workflows. These projects provide separate product experiments and integration lessons; they are not VOXFLOW runtime dependencies.</p>
+                <p>Adjacent product work explores cross-assistant memory and retrieval through MemoraBridge; task and marketplace coordination through GigPilot, including a six-agent workforce concept; and urgent service workflows through GetUrgent2K. These are separate product experiments and integration lessons, not VOXFLOW runtime dependencies.</p>
               </article>
 
               <article className="value-card" style={{ minHeight: 'auto' }}>
