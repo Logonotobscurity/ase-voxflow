@@ -67,14 +67,15 @@ export function ApproverInbox() {
   }
 
   return (
-    <div className="inbox-list" style={{ fontFamily: 'system-ui' }}>
-      <h1 style={{ fontSize: 24, marginBottom: 8 }}>Approver inbox</h1>
-      <p style={{ color: '#555', marginBottom: 16 }}>
-        Pending workflow approvals for tenant_demo. Decisions are durable and visible to the requester after reload.
+    <div className="inbox-list">
+      <p className="eyebrow"><span className="eyebrow-dot" /> Demo review workspace</p>
+      <h1 style={{ fontSize: 32, marginBottom: 8 }}>Approver inbox</h1>
+      <p style={{ color: 'var(--ink-soft)', marginBottom: 16, lineHeight: 1.65 }}>
+        Review requests submitted through the configured demo tenant and approver identity. Decisions are sent to the current demo API. This preview does not establish production authentication, durable multi-tenant storage, or external fulfilment.
       </p>
-      <button onClick={() => void load()} style={{ marginBottom: 16 }}>Refresh</button>
-      {loading && <p>Loading…</p>}
-      {error && <p style={{ color: '#b42318' }}>{error}</p>}
+      <button className="btn btn-ghost" onClick={() => void load()} style={{ marginBottom: 16 }}>Refresh inbox</button>
+      {loading && <p role="status">Loading pending approvals…</p>}
+      {error && <p role="alert" style={{ color: '#b42318' }}>{error}</p>}
       {!loading && approvals.length === 0 && <p>No pending approvals.</p>}
       <ul style={{ listStyle: 'none', padding: 0 }}>
         {approvals.map((a) => (
@@ -88,8 +89,8 @@ export function ApproverInbox() {
               </pre>
             )}
             <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
-              <button disabled={acting === a.id} onClick={() => void decide(a.id, 'APPROVED')}>Approve</button>
-              <button disabled={acting === a.id} onClick={() => void decide(a.id, 'REJECTED')}>Reject</button>
+              <button className="btn btn-primary" disabled={acting === a.id} onClick={() => void decide(a.id, 'APPROVED')}>{acting === a.id ? 'Saving…' : 'Approve'}</button>
+              <button className="btn btn-danger" disabled={acting === a.id} onClick={() => void decide(a.id, 'REJECTED')}>Reject</button>
             </div>
           </li>
         ))}
