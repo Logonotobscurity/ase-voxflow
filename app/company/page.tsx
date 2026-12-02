@@ -114,6 +114,40 @@ export default function CompanyPage() {
           </div>
         </section>
 
+
+        <section className="section section-paper">
+          <div className="container">
+            <p className="eyebrow"><span className="eyebrow-dot" /> Research threads</p>
+            <h2 className="h2">Voice to action is the through-line.</h2>
+            <p className="lede">The work that feeds Ase: turning spoken intent in local languages into structured action. These are research and product threads, not shipped integrations.</p>
+            <div className="card-grid" style={{ marginTop: 32 }}>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <h3>PAL</h3>
+                <p>Pattern and language layer. Mapping how intent is expressed in Pidgin, Yorùbá, Hausa, Igbo and other African languages, then turning that expression into a structured action proposal.</p>
+              </article>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <h3>MIMO</h3>
+                <p>Multi-intent, multi-output. One utterance can propose several actions. The system surfaces each proposal for review rather than executing silently.</p>
+              </article>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <h3>Oro</h3>
+                <p>The spoken word as the interface. Research on capturing, grounding, and routing voice into a visible workflow graph that a person can edit and approve.</p>
+              </article>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <h3>LOG_ON Agent OS</h3>
+                <p>Accountable agent architecture with ownership, goals, and approval gates for external actions. The governance pattern Ase uses for the vendor decision.</p>
+              </article>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <h3>MemoraBridge / GigPilot / GetUrgent2K</h3>
+                <p>Adjacent product work on memory, marketplace mechanics, and task flows. Informs how a designed flow can be templated and shared.</p>
+              </article>
+              <article className="value-card" style={{ minHeight: 'auto' }}>
+                <h3>Ase VOXFLOW (this demo)</h3>
+                <p>The current proof: a structured vendor request, a distinct approver, a visible record. Voice-to-action is the goal; this loop is what you can exercise today.</p>
+              </article>
+            </div>
+          </div>
+        </section>
         <section className="section section-ink">
           <div className="container">
             <div className="section-head">

@@ -147,7 +147,7 @@ body {
 .hero h1 { max-width: 760px; font-size: clamp(52px, 6.6vw, 88px); font-weight: 280; line-height: .94; letter-spacing: -.065em; text-wrap: balance; }
 .gradient-word { color: var(--ink); background: none; -webkit-text-fill-color: initial; position: relative; }
 .gradient-word::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .12em; background: var(--paper); z-index: -1; transform: rotate(-1deg); }
-.hero-copy > p { max-width: 630px; color: var(--ink-soft); font-size: 18px; font-weight: 560; }
+.hero-copy > p { max-width: 630px; color: #000 !important; font-size: 18px; font-weight: 600; }
 .hero-note { color: var(--ink); font-family: ui-monospace, "SFMono-Regular", monospace; }
 .hero-note i { width: 7px; height: 7px; border: 1px solid var(--ink); border-radius: 1px; background: transparent; box-shadow: none; transform: rotate(45deg); }
 .hero-visual { min-height: 530px; z-index: 2; }
@@ -282,7 +282,7 @@ body {
 .page-hero .container { position: relative; z-index: 1; }
 .page-hero .eyebrow { color: var(--ink) !important; }
 .page-hero h1 { max-width: 900px; font-size: clamp(50px, 7vw, 88px); font-weight: 280; line-height: .95; letter-spacing: -.065em; text-wrap: balance; }
-.page-hero p { max-width: 700px; color: var(--ink-soft); font-size: 18px; font-weight: 560; }
+.page-hero p { max-width: 700px; color: #000 !important; font-size: 18px; font-weight: 600; }
 .platform-hero { min-height: 690px; }
 .platform-hero-grid { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(380px,.88fr); gap: 70px; align-items: center; }
 .platform-mini-map { padding: 22px; border: 2px solid var(--ink); border-radius: 9px; background: var(--paper); box-shadow: 8px 8px 0 var(--ink); }
@@ -1074,4 +1074,21 @@ main {
 @keyframes flowScroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+
+/* NUCLEAR: pure black on every hero text element */
+.hero *,
+.page-hero *,
+.hero h1,
+.hero p,
+.hero-copy,
+.hero-copy p,
+.hero-copy > p,
+.page-hero h1,
+.page-hero p,
+.hero-note,
+.hero-kicker {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
 }
