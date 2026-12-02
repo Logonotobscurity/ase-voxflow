@@ -1,0 +1,32 @@
+# Ase VOXFLOW
+
+> A workflow canvas for African operations where a builder submits a structured vendor request and a distinct approver decides. The approval record is the product.
+
+## What it does
+
+- A builder fills a vendor onboarding form (legal name, local identifiers such as CAC/TIN, spend, notes).
+- The system creates a workflow that pauses at a human-approval node.
+- A different signed-in actor approves or rejects once.
+- The requester reloads the execution and sees the durable decision and history.
+
+## What it does not do (current demo)
+
+- Production identity (sessions are demo cookies or headers).
+- Durable multi-tenant storage (memory mode is process-local; Postgres path is wired but requires a provisioned database).
+- External fulfilment, payments, or verified connector success.
+
+## Key pages
+
+- / — Product framing and the approval loop
+- /platform — What the graph and boundaries prove
+- /app/vendor-onboarding — Structured intake
+- /app/approvals — Approver inbox
+- /app/canvas — Workflow editor
+- /company — Builder profile and page map
+- /marketplace — Demo starting patterns
+- /pages — Full route directory
+
+## Source
+
+Built by Oluwamayowa Adebola Logo, founder of LOG_ON AI Solution Agency.
+Repository: https://github.com/Logonotobscurity/ase-voxflow

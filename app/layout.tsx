@@ -5,19 +5,25 @@ import { PwaRegister } from '@/components/PwaRegister';
 import { JsonLd, organizationLd, softwareLd } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
-  title: { default: 'Ase — Operational intelligence in motion', template: '%s · Ase' },
-  description: 'Model operational knowledge as visible workflow graphs with bounded demo execution and explicit approval states in Ase VOXFLOW. Built for African operations.',
-  keywords: ['workflow', 'vendor onboarding', 'African operations', 'approval', 'VOXFLOW', 'Ase'],
+  metadataBase: new URL('https://ase-voxflow.netlify.app'),
+  title: { default: 'Ase VOXFLOW — Visible vendor approval for African operations', template: '%s · Ase VOXFLOW' },
+  description: 'Ase VOXFLOW is a workflow canvas where a builder submits a structured vendor request and a distinct approver decides. The approval record is the product. Demo path is process-local; production identity and durable storage remain fail-closed.',
+  keywords: ['vendor onboarding', 'approval workflow', 'African operations', 'VOXFLOW', 'Ase', 'human approval', 'workflow canvas'],
+  authors: [{ name: 'Oluwamayowa Adebola Logo', url: 'https://github.com/Logonotobscurity' }],
+  creator: 'LOG_ON AI Solution Agency',
   openGraph: {
-    title: 'Ase — Operational intelligence in motion',
-    description: 'Visible workflow graphs, bounded execution, and explicit approvals for African operations.',
+    title: 'Ase VOXFLOW — Visible vendor approval',
+    description: 'Submit a vendor request. A distinct approver decides. The record is the product. Demo is process-local; production remains fail-closed.',
     url: 'https://ase-voxflow.netlify.app',
     siteName: 'Ase VOXFLOW',
     type: 'website',
+    locale: 'en_NG',
   },
-  twitter: { card: 'summary_large_image', title: 'Ase VOXFLOW' },
+  twitter: { card: 'summary_large_image', title: 'Ase VOXFLOW', description: 'Visible vendor approval for African operations.' },
+  robots: { index: true, follow: true },
   manifest: '/manifest.webmanifest',
   icons: { icon: '/icon.svg' },
+  alternates: { canonical: 'https://ase-voxflow.netlify.app' },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#ffcc33' };

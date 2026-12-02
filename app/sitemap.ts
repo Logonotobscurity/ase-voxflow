@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/app/approvals',
     '/app/vendors',
     '/app/voice',
+    '/pages',
   ];
   return routes.map((path) => ({
     url: `${base}${path}`,
