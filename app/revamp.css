@@ -840,3 +840,39 @@ body {
   .footer-top { grid-template-columns: 1fr; }
   .solution-card { min-height: auto; }
 }
+
+/* Header overlap fixes */
+.site-nav {
+  z-index: 200;
+  height: auto;
+  min-height: var(--nav-h);
+  overflow: visible;
+}
+.nav-inner {
+  min-height: var(--nav-h);
+  align-items: center;
+}
+main {
+  padding-top: 0; /* heroes already pad; app pages handled below */
+}
+.app-page, .vendor-form, .inbox-list {
+  padding-top: calc(var(--nav-h) + 16px);
+}
+/* Ensure page content never slides under the fixed header */
+.page-hero, .hero {
+  padding-top: calc(var(--nav-h) + 76px);
+}
+@media (max-width: 800px) {
+  .site-nav { min-height: 64px; }
+  .page-hero, .hero { padding-top: calc(64px + 48px); }
+  .app-page, .vendor-form, .inbox-list { padding-top: calc(64px + 12px); }
+  .nav-inner { padding-inline: 12px; }
+}
+/* Dropdowns must paint above everything */
+.nav-dropdown {
+  z-index: 220;
+}
+.mobile-sheet {
+  z-index: 210;
+  top: var(--nav-h);
+}
