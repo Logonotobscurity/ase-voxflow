@@ -1077,18 +1077,17 @@ main {
 }
 
 
-/* NUCLEAR: pure black on every hero text element */
-.hero *,
-.page-hero *,
-.hero h1,
-.hero p,
-.hero-copy,
-.hero-copy p,
-.hero-copy > p,
+/* Keep hero copy pure black without overriding controls or badges. */
+.hero .hero-copy > h1,
+.hero .hero-copy > p,
 .page-hero h1,
-.page-hero p,
-.hero-note,
-.hero-kicker {
+.page-hero .container > p:not(.eyebrow) {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
+}
+
+.hero .hero-note,
+.hero .hero-kicker,
+.page-hero .eyebrow {
+  color: #000000 !important;
 }
