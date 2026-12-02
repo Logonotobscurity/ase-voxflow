@@ -213,7 +213,7 @@ export async function reconcileActorContext(
  * active in demo mode; production continues to require the bearer
  * verifier until a real IdP is wired.
  */
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 
 const SESSION_COOKIE = 'ase_session';
 const SESSION_SECRET = process.env.ASE_SESSION_SECRET ?? 'demo-session-secret-change-me-32chars';

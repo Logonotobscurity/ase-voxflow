@@ -21,7 +21,6 @@ import { getPrismaClient } from '../infrastructure/prisma-client';
 import { EmptyMcpServerRegistry, NoopAvatarSessionAdapter } from '../infrastructure/extension-adapters';
 import {
   BearerTokenIdentityVerifier,
-  DemoHeaderIdentityVerifier,
   SessionCookieIdentityVerifier,
 } from '../infrastructure/identity-verifiers';
 import {
