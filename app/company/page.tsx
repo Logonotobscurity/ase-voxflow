@@ -126,7 +126,7 @@ export default function CompanyPage() {
                 <span className="tag tag-orange">PROTOTYPE REPOSITORY</span>
                 <h3>PAL · Pattern and Language Layer</h3>
                 <p>PAL explores how meaning survives code-switching and local expression, with Yorùbá and Nigerian Pidgin as important focus areas. It aims to move beyond literal translation: preserve the utterance, identify context and entities, distinguish inference from certainty, and produce a structured candidate action.</p>
-                <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)' }}>The repository exists; execution adapters are mock implementations. End-to-end language-pair benchmark results are not yet published.</p>
+                <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)' }}>The repository exists; its strongest reported demonstration has been English–Swahili, with variation by language pair. Execution adapters are mock implementations and end-to-end benchmark results are not yet published. Yorùbá and Nigerian Pidgin remain important research focus areas.</p>
                 <a className="text-link" href="https://github.com/Logonotobscurity/pal" target="_blank" rel="noreferrer">Inspect PAL <ArrowRight size={14} /></a>
               </article>
 
