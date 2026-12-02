@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -143,21 +144,24 @@ export function Header() {
         </div>
         <button ref={mobileToggleRef} className="mobile-toggle" onClick={() => setMobile((value) => !value)} aria-expanded={mobile} aria-controls="mobile-navigation" aria-label={mobile ? 'Close menu' : 'Open menu'}>{mobile ? <X /> : <Menu />}</button>
       </div>
-      {mobile && (
-        <nav id="mobile-navigation" className="mobile-sheet" aria-label="Mobile navigation">
-          <Link href="/platform">Platform overview <ChevronRight size={17} /></Link>
-          <Link href="/app/canvas">Visual Canvas <Network size={17} /></Link>
-          <Link href="/app/vendor-onboarding">Vendor onboarding <BriefcaseBusiness size={17} /></Link>
-          <Link href="/app/approvals">Approver inbox <ChevronRight size={17} /></Link>
-          <Link href="/app/voice">Voice Studio <Mic2 size={17} /></Link>
-          <Link href="/app/vendors">Vendor Operations <BriefcaseBusiness size={17} /></Link>
-          <Link href="/solutions">Solutions <Zap size={17} /></Link>
-          <Link href="/marketplace">Marketplace <Blocks size={17} /></Link>
-          <Link href="/pages">All pages <ChevronRight size={17} /></Link>
-          <Link href="/resources">Resources <ChevronRight size={17} /></Link>
-          <Link href="/company">Company <ChevronRight size={17} /></Link>
-          <div className="mobile-actions"><Link className="btn btn-light" href="/platform">See platform</Link><Link className="btn btn-dark" href="/app/canvas">Open canvas</Link></div>
-        </nav>
+      {mobile && typeof document !== 'undefined' && createPortal(
+        <nav id="mobile-navigation" className="mobile-overlay" aria-label="Mobile navigation" onClick={() => setMobile(false)}>
+          <div className="mobile-overlay-panel" onClick={(e) => e.stopPropagation()}>
+            <Link href="/platform">Platform overview <ChevronRight size={17} /></Link>
+            <Link href="/app/canvas">Visual Canvas <Network size={17} /></Link>
+            <Link href="/app/vendor-onboarding">Vendor onboarding <BriefcaseBusiness size={17} /></Link>
+            <Link href="/app/approvals">Approver inbox <ChevronRight size={17} /></Link>
+            <Link href="/app/voice">Voice Studio <Mic2 size={17} /></Link>
+            <Link href="/app/vendors">Vendor Operations <BriefcaseBusiness size={17} /></Link>
+            <Link href="/solutions">Solutions <Zap size={17} /></Link>
+            <Link href="/marketplace">Marketplace <Blocks size={17} /></Link>
+            <Link href="/pages">All pages <ChevronRight size={17} /></Link>
+            <Link href="/resources">Resources <ChevronRight size={17} /></Link>
+            <Link href="/company">Company <ChevronRight size={17} /></Link>
+            <div className="mobile-actions"><Link className="btn btn-light" href="/platform">See platform</Link><Link className="btn btn-dark" href="/app/canvas">Open canvas</Link></div>
+          </div>
+        </nav>,
+        document.body
       )}
     </header>
   );
