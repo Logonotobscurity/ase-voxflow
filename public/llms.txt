@@ -17,14 +17,30 @@
 - Durable production storage (memory mode is process-local; the Postgres path requires a provisioned database and production verification).
 - External fulfilment, payments, or verified connector success.
 
-## Research direction (not shipped)
+## Research and product work (not shipped as a VOXFLOW pipeline)
 
-- **PAL:** language and pattern research for interpreting Pidgin, Yorùbá, Hausa, Igbo, and code-switched expressions as structured action proposals.
-- **MIMO:** multi-intent, multi-output research; one utterance may yield several separate proposals for human review.
-- **Oro:** research into spoken interaction and routing voice into a visible, editable workflow graph.
-- **LOG_ON Agent OS:** the broader accountable-agent architecture and approval-gated action model informing the platform.
+- **PAL — Pattern and Language Layer:** a research prototype exploring code-switched meaning, especially Yorùbá and Nigerian Pidgin, and how utterances can be grounded into structured candidate actions with entities, constraints, evidence and uncertainty. The repository exists; execution adapters are mock implementations and end-to-end language-pair benchmark results are not yet published.
+  - Repository: https://github.com/Logonotobscurity/pal
+- **Sahara CodeSwitch / wwhisper:** speech and transcription experimentation for mixed-language input, language boundaries and transcript hypotheses. These artefacts do not establish a live transcription provider, verified speech error rates or production speech capture in VOXFLOW.
+  - Repository: https://github.com/Logonotobscurity/wwhisper
+- **CIE + DAPF:** research constructs for interpretation between transcript and action: local expressions, references, context across turns, dialogue and action planning. Critical uncertainty should result in clarification, not guessed fields.
+- **MIMO — Multi-intent, multi-output:** research into decomposing one compound utterance into multiple typed proposals with separate dependencies, evidence, constraints, risk and review requirements.
+- **Oro:** interaction research into spoken language as an interface. The user should see and correct what the system understood before it becomes an editable workflow proposal.
+- **OMI Edge Ear:** proposed edge-to-action architecture: BLE/Wi-Fi input → PAL Mobile Gateway → Sahara speech processing → Meaning-to-Action Kernel 2.1 → Composer’s Voice Twin. This is a direction, not a verified hardware or offline integration.
+- **LOG_ON Agent OS:** the wider execution-kernel-based architecture for identity, memory, policy, orchestration, planning, permission, action, validation, approval, execution, audit and evaluation. Its principle is “Can do ≠ may do”; architecture references do not imply every module is deployed in VOXFLOW.
+- **Prompt Protocol Atlas:** related research output, DOI 10.1145/3773292. DOI record: https://doi.org/10.1145/3773292.
+- **MemoraBridge, GigPilot and GetUrgent2K:** adjacent product experiments involving memory and retrieval, task/workforce coordination, marketplace mechanics and urgent service workflows. They are separate projects, not VOXFLOW runtime dependencies.
 
-These are research and product threads, not integrations or current runtime capabilities.
+## Intended research-to-product path
+
+1. Preserve the source signal and its capture context, subject to consent and retention rules.
+2. Produce transcript candidates and language/code-switch metadata. A transcript is evidence of the utterance, not proof of intent.
+3. Resolve entities, constraints, references, dependencies and ambiguity. Keep verified facts, inference and unknowns distinguishable.
+4. Compose typed action proposals. Compound requests remain separate proposals, each with evidence and risk.
+5. Hand proposals to VOXFLOW through a versioned contract. VOXFLOW resolves its own actor and tenant identity and re-checks policy.
+6. Ask for clarification where critical fields are uncertain; obtain VOXFLOW's own distinct approval; execute only allow-listed actions and capture result evidence.
+
+The whole path above is a research and integration direction. The current VOXFLOW demo proves a narrower workflow: structured vendor intake, a different demo approver, and an inspectable decision record. Live speech capture, validated multilingual understanding, production identity, durable production storage, hardware/edge transport and external fulfilment are not established by this demo.
 
 ## Key pages
 
