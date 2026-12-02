@@ -8,7 +8,7 @@ import { WebVitals } from '@/components/WebVitals';
 export const metadata: Metadata = {
   metadataBase: new URL('https://ase-voxflow.netlify.app'),
   title: { default: 'Ase VOXFLOW — Visible vendor approval for African operations', template: '%s · Ase VOXFLOW' },
-  description: 'Ase VOXFLOW turns spoken intent in English, Pidgin, and African languages into editable workflows. The current proof is a vendor request with a distinct approver. Voice providers and durable production remain fail-closed.',
+  description: 'Ase VOXFLOW is an inspectable workflow and approval demo exploring a future voice-to-action interface for African operations. Current proof: structured vendor intake, a distinct approver, and a visible decision record.',
   keywords: ['vendor onboarding', 'approval workflow', 'African operations', 'VOXFLOW', 'Ase', 'human approval', 'workflow canvas'],
   authors: [{ name: 'Oluwamayowa Adebola Logo', url: 'https://github.com/Logonotobscurity' }],
   creator: 'LOG_ON AI Solution Agency',
