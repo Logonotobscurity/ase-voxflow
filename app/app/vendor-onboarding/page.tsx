@@ -6,7 +6,7 @@ import { VendorOnboarding } from '@/components/VendorOnboarding';
 
 export const metadata: Metadata = {
   title: 'Vendor onboarding',
-  description: 'Structured vendor registration intake with local identifiers and distinct-approver decision for African operations.',
+  description: 'Demo vendor intake that creates a reviewable workflow and pauses for a distinct demo approver. External registry checks and production identity are not connected.',
 };
 
 export default function VendorOnboardingPage() {
