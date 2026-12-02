@@ -35,7 +35,7 @@ const empty: Intake = {
 export function VendorOnboarding() {
   const [form, setForm] = useState<Intake>(empty);
   const [status, setStatus] = useState<'idle' | 'saving' | 'waiting' | 'done' | 'error'>('idle');
-  const [feedback, setFeedback] = useState('Fill the intake, then submit for approval.');
+  const [feedback, setFeedback] = useState('Complete the sample intake, then submit it for demo review.');
   const [executionId, setExecutionId] = useState<string | null>(null);
   const [approvalId, setApprovalId] = useState<string | null>(null);
   const [aiHint, setAiHint] = useState('');
@@ -60,7 +60,7 @@ export function VendorOnboarding() {
       return;
     }
     setStatus('saving');
-    setFeedback('Creating vendor onboarding workflow…');
+    setFeedback('Preparing the vendor onboarding demo workflow…');
     try {
       const headers = {
         'content-type': 'application/json',
@@ -89,7 +89,7 @@ export function VendorOnboarding() {
       const saved = await saveRes.json();
       const workflowId = saved.data.workflow.id as string;
 
-      setFeedback('Submitting request…');
+      setFeedback('Submitting the request to the demo approval flow…');
       const execRes = await fetch(`/api/v1/workflows/${workflowId}/executions`, {
         method: 'POST',
         headers,
@@ -124,9 +124,9 @@ export function VendorOnboarding() {
   return (
     <div className="vendor-form" style={{ fontFamily: 'system-ui' }}>
       <h1 style={{ fontSize: 22, marginBottom: 4 }}>Vendor onboarding</h1>
-      <p style={{ color: '#555', marginBottom: 16, fontSize: 14 }}>
-        Structured intake for a new vendor. Submits a durable workflow that pauses for a distinct approver.
-        For Nigeria: CAC registration number + FIRS TIN. For Kenya: Registrar certificate + KRA PIN.
+      <p style={{ color: 'var(--ink-soft)', marginBottom: 16, fontSize: 14, lineHeight: 1.65 }}>
+        Capture a sample supplier profile and submit it to a workflow that pauses for a different demo approver. This screen does not verify CAC, tax, or registry records; production identity, durable storage, and external vendor checks are not connected.
+        For Nigeria, the form can record a CAC registration number and TIN. For Kenya, it can record a company registration number and KRA PIN.
       </p>
 
       <div style={{ display: 'grid', gap: 10 }}>
@@ -160,15 +160,15 @@ export function VendorOnboarding() {
         <label>Notes <textarea className="field" rows={3} value={form.notes} onChange={(e) => update('notes', e.target.value)} /></label>
       </div>
 
-      {aiHint && <p style={{ fontSize: 13, background: '#f0f7ff', padding: 8, borderRadius: 6 }}><strong>AI hint:</strong> {aiHint}</p>}
+      {aiHint && <p style={{ fontSize: 13, background: '#f0f7ff', padding: 8, borderRadius: 6 }}><strong>Country guidance:</strong> {aiHint}</p>}
       <div style={{ marginTop: 16, display: 'flex', gap: 8, alignItems: 'center' }}>
         <button className="btn btn-primary" disabled={status === 'saving'} onClick={() => void submit()}>
-          {status === 'saving' ? 'Submitting…' : 'Submit for approval'}
+          {status === 'saving' ? 'Submitting…' : 'Submit demo request'}
         </button>
         <a href="/app/approvals" style={{ fontSize: 14 }}>Open approver inbox</a>
       </div>
 
-      <p style={{ marginTop: 12, fontSize: 14, color: status === 'error' ? '#b42318' : '#333' }}>{feedback}</p>
+      <p role="status" aria-live="polite" style={{ marginTop: 12, fontSize: 14, color: status === 'error' ? '#b42318' : 'var(--ink)' }}>{feedback}</p>
       {executionId && <p style={{ fontSize: 13, color: '#555' }}>Execution: {executionId}{approvalId ? ` · Approval: ${approvalId}` : ''}</p>}
     </div>
   );
