@@ -99,6 +99,29 @@ const researchWorks = [
   },
 ] as const;
 
+const executionSteps = [
+  {
+    number: '01',
+    title: 'Define the proposal contract',
+    copy: 'Define a dedicated, versioned proposal-ingest contract alongside the text-only AgentCommand API. Carry PAL proposal IDs, structured intent, typed entities and constraints, exact action payload, evidence references, confidence, language metadata, provenance, and an idempotency key.',
+  },
+  {
+    number: '02',
+    title: 'Make VOXFLOW the authority',
+    copy: 'Resolve the Ase actor and tenant inside VOXFLOW, using an explicit verified mapping for PAL workspaces. Treat upstream workspace IDs, role claims, model output, and PAL approval status as untrusted; VOXFLOW re-evaluates capability and policy independently.',
+  },
+  {
+    number: '03',
+    title: 'Create a reviewable workflow',
+    copy: 'Convert supported proposals into draft workflows and VOXFLOW approval records. Ambiguous or low-confidence critical fields trigger clarification; consequential actions stop for a distinct approver. No executor runs at proposal intake.',
+  },
+  {
+    number: '04',
+    title: 'Prove the bridge before expanding',
+    copy: 'Test contract conformance, tenant isolation, replay/idempotency, provenance, event/outbox atomicity, and failure paths with fixtures. Run PAL language-pair benchmarks before making accuracy claims or enabling external execution.',
+  },
+] as const;
+
 const researchPipeline = [
   {
     number: '01',
