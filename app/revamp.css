@@ -1026,3 +1026,29 @@ main {
   color: #3a3934 !important;
   font-weight: 560;
 }
+
+
+/* Strict black for hero and subhero — pure #000, no gray, no soft ink */
+.hero h1,
+.hero .h1,
+.page-hero h1,
+.page-hero .h1,
+.hero-copy h1,
+.hero-copy > p,
+.hero p,
+.page-hero p,
+.page-hero .lede,
+.hero .lede,
+.hero-note,
+.hero-kicker,
+.hero-copy,
+.page-hero {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+.hero-copy > p,
+.page-hero p,
+.hero p {
+  color: #000000 !important;
+  font-weight: 560;
+}
