@@ -57,6 +57,22 @@ export type PlatformApplication = {
   stopOutboxDispatcherLoop: () => void;
 };
 
+
+function seedDemoMemberships(tenantMembers: import('../application/ports').TenantMembershipRepository) {
+  const demoSeeds = [
+    { tenantId: 'tenant_demo', actorId: 'actor_ada', role: 'BUILDER' as const },
+    { tenantId: 'tenant_demo', actorId: 'actor_approver', role: 'APPROVER' as const },
+    { tenantId: 'tenant_route_test', actorId: 'actor_route_test', role: 'BUILDER' as const },
+    { tenantId: 'tenant_route_test', actorId: 'actor_approver_test', role: 'APPROVER' as const },
+    { tenantId: 'tenant_smoke', actorId: 'actor_builder', role: 'BUILDER' as const },
+    { tenantId: 'tenant_smoke', actorId: 'actor_approver', role: 'APPROVER' as const },
+  ];
+  for (const membership of demoSeeds) {
+    // In-memory upsert is effectively sync; fire-and-forget is safe for demo bootstrap.
+    void tenantMembers.upsert(membership);
+  }
+}
+
 const globalPlatform = globalThis as unknown as { asePlatform?: PlatformApplication };
 
 export function getPlatform(): PlatformApplication {
@@ -88,6 +104,10 @@ export function getPlatform(): PlatformApplication {
       tenantMembers,
     };
     persistence = 'ephemeral-memory';
+    if (runtimeMode === 'demo') {
+      // Audit P0.1 — seed isolated demo identities so canvas, smoke, and route tests can reconcile.
+      seedDemoMemberships(tenantMembers);
+    }
   } else {
     throw new PlatformError('CONFIGURATION_ERROR', `Unsupported ASE_PERSISTENCE_MODE: ${persistenceMode}.`);
   }
