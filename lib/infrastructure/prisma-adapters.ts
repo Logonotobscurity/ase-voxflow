@@ -231,6 +231,16 @@ export class PrismaApprovalRepository implements ApprovalRepository {
     });
     return row ? mapApproval(row) : null;
   }
+  async listForTenant(tenantId: string, status?: string) {
+    const rows = await this.prisma.humanApproval.findMany({
+      where: {
+        tenantId,
+        ...(status ? { status: status as import('../domain/schemas').ApprovalStatus } : {}),
+      },
+      orderBy: { requestedAt: 'desc' },
+    });
+    return rows.map(mapApproval);
+  }
   async save(value: HumanApproval) {
     const data = {
       tenantId: value.tenantId,

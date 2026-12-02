@@ -159,6 +159,11 @@ export class InMemoryApprovalRepository implements ApprovalRepository {
     ));
     return value ? copy(value) : null;
   }
+  async listForTenant(tenantId: string, status?: string) {
+    return [...this.store.state.approvals.values()]
+      .filter((record) => record.tenantId === tenantId && (status === undefined || record.status === status))
+      .map(copy);
+  }
   async save(value: HumanApproval) {
     assertTenantOwnership(this.store.state.approvals.get(value.id), value);
     this.store.state.approvals.set(value.id, copy(value));

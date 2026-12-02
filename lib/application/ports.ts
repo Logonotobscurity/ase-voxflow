@@ -75,6 +75,7 @@ export interface TransactionRepository {
 export interface ApprovalRepository {
   findById(tenantId: string, id: string): Promise<HumanApproval | null>;
   findForResource(tenantId: string, resourceType: string, resourceId: string): Promise<HumanApproval | null>;
+  listForTenant(tenantId: string, status?: string): Promise<HumanApproval[]>;
   save(approval: HumanApproval): Promise<void>;
 }
 
