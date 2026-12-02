@@ -585,6 +585,19 @@ body {
   .signal-pips { animation: none; }
 }
 
+/* Explicit editorial hero contrast: hero copy stays pure black on the amber surface. */
+.hero,
+.page-hero { color: #000; }
+.hero h1,
+.hero-copy > p,
+.hero-copy .hero-rotator,
+.hero .hero-note,
+.hero .hero-kicker,
+.page-hero h1,
+.page-hero p,
+.page-hero .eyebrow { color: #000 !important; }
+.hero .hero-kicker span { color: var(--paper) !important; }
+
 /* Landing product story: synchronized canvas + voice preview */
 .hero-product-story { min-height: 900px; padding-bottom: 94px; }
 .hero-product-story .hero-grid { grid-template-columns: minmax(360px,.78fr) minmax(620px,1.22fr); gap: 38px; align-items: center; }
