@@ -191,6 +191,7 @@ export default function ResourcesPage() {
                 <span className="solution-card-icon"><BookOpen size={19} /></span>
               </div>
               <h3>{item.title}</h3>
+              <p><strong>Research focus:</strong> {item.focus}</p>
               <p>{item.copy}</p>
               <p className="muted" style={{ marginTop: 10, fontSize: 13 }}>{item.evidence}</p>
               <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined}>
