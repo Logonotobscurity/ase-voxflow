@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Globe2, HeartHandshake, Lightbulb, MapPin, ShieldCheck, User, Workflow, Link2, Play } from 'lucide-react';
+import { ArrowRight, MapPin, ShieldCheck, User, Workflow, Link2, Play } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
@@ -9,13 +9,6 @@ export const metadata: Metadata = {
   title: 'Company',
   description: 'Oluwamayowa Adebola Logo (LOG_ON) developed the Ase VOXFLOW demo. This page explains who did the work, how the pages link, and what each demo actually proves.',
 };
-
-const values = [
-  [Globe2, 'Context over convention', 'Built around local terminology, currencies, networks and operating models.'],
-  [HeartHandshake, 'People before process', 'AI that strengthens human judgment instead of hiding it behind a black box.'],
-  [ShieldCheck, 'Trust by design', 'Explicit policy, approval and evidence boundaries before consequential workflow actions.'],
-  [Lightbulb, 'Practical ambition', 'Start with a bounded workflow path, then require evidence before expanding scope.'],
-] as const;
 
 const pageMap = [
   ['/', 'Home', 'Tension framing of the visible approval vs. durable production gap.'],
