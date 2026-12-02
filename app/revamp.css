@@ -905,3 +905,68 @@ main {
     max-height: 70vh;
   }
 }
+
+/* === Contrast compliance: dark text on yellow / light backgrounds === */
+.hero,
+.page-hero,
+.section-amber,
+.site-nav,
+.btn-primary,
+.btn-amber,
+.tag-amber,
+.tag-purple,
+.tag-cyan,
+.tag-orange,
+.nav-link,
+.drop-item,
+.mobile-sheet,
+.mobile-sheet a,
+.hero h1,
+.hero p,
+.page-hero h1,
+.page-hero p,
+.eyebrow,
+.lede {
+  color: var(--ink) !important;
+}
+.hero-copy > p,
+.page-hero p {
+  color: var(--ink-soft) !important;
+}
+.btn-primary,
+.btn-amber {
+  background: var(--primary) !important;
+  color: var(--ink) !important;
+}
+.section-ink,
+.section-dark,
+.section-ink *,
+.section-dark * {
+  color: var(--paper);
+}
+.section-ink .lede,
+.section-dark .lede {
+  color: #c8c1b2 !important;
+}
+
+/* === Mobile menu must paint above hero === */
+.site-nav {
+  z-index: 1000 !important;
+  isolation: isolate;
+}
+.mobile-sheet {
+  position: fixed !important;
+  z-index: 1100 !important;
+  inset: var(--nav-h) 0 0 !important;
+  background: var(--paper) !important;
+  overflow: auto;
+  box-shadow: 0 8px 32px rgba(34,34,31,.2);
+}
+.nav-dropdown {
+  z-index: 1200 !important;
+}
+.hero,
+.page-hero {
+  z-index: 1;
+  position: relative;
+}
