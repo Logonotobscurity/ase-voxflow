@@ -876,3 +876,32 @@ main {
   z-index: 210;
   top: var(--nav-h);
 }
+
+
+/* Dropdown must always be fully visible below the header */
+.nav-dropdown {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: auto !important;
+  z-index: 300 !important;
+  margin-top: 8px;
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
+  width: min(382px, calc(100vw - 24px));
+}
+.nav-dropdown.wide {
+  width: min(640px, calc(100vw - 24px));
+  grid-template-columns: 1fr;
+}
+@media (max-width: 800px) {
+  .nav-dropdown,
+  .nav-dropdown.wide {
+    position: fixed !important;
+    top: calc(var(--nav-h) + 4px) !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-height: 70vh;
+  }
+}
