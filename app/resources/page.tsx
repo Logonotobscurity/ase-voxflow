@@ -23,7 +23,7 @@ const researchWorks = [
     title: 'PAL · Pattern and Language Layer',
     focus: 'Code-switched meaning: especially Yorùbá and Nigerian Pidgin, including expressions where intent is carried by context rather than a literal word-for-word translation.',
     copy: 'PAL is the language-to-action research line. It explores how an utterance can be interpreted, grounded into entities and constraints, and represented as a structured candidate action with evidence. The intended output is not an unreviewed instruction; it is a proposal that a workflow system can inspect.',
-    evidence: 'The PAL repository is available. Execution adapters are mock implementations and published end-to-end language-pair benchmark results are not yet available. Broader African-language coverage remains a research target, not a verified capability claim.',
+    evidence: 'The PAL repository is available; its strongest reported demonstration has been English–Swahili, with performance varying by language pair. Execution adapters are mock implementations and published end-to-end benchmark results are not yet available. Yorùbá and Nigerian Pidgin remain important research focus areas, not verified capability claims.',
     href: 'https://github.com/Logonotobscurity/pal',
     label: 'Inspect PAL repository',
   },
