@@ -20,7 +20,7 @@ const researchWorks = [
   {
     number: '01',
     status: 'PROTOTYPE REPOSITORY',
-    title: 'PAL · Pattern and Language Layer',
+    title: 'PAL · Meaning-to-Action Intelligence',
     focus: 'Code-switched meaning: especially Yorùbá and Nigerian Pidgin, including expressions where intent is carried by context rather than a literal word-for-word translation.',
     copy: 'PAL is the language-to-action research line. It explores how an utterance can be interpreted, grounded into entities and constraints, and represented as a structured candidate action with evidence. The intended output is not an unreviewed instruction; it is a proposal that a workflow system can inspect.',
     evidence: 'The PAL repository is available; its strongest reported demonstration has been English–Swahili, with performance varying by language pair. Execution adapters are mock implementations and published end-to-end benchmark results are not yet available. Yorùbá and Nigerian Pidgin remain important research focus areas, not verified capability claims.',
@@ -62,7 +62,7 @@ const researchWorks = [
     status: 'RESEARCH THREAD',
     title: 'Oro · The spoken word as an interface',
     focus: 'Moving from spoken expression to a visible, editable representation of work.',
-    copy: 'Oro investigates the interaction layer: a person expresses a task naturally, the system shows what it understood, and the person can correct the interpretation before it becomes a workflow proposal. The interface should expose the path from utterance to structured intent instead of hiding that transformation.',
+    copy: 'Oro investigates the interaction layer: a person expresses a task naturally, the system shows what it understood, and the person can correct the interpretation before it becomes a workflow proposal. The interface should expose the path from utterance to structured intent instead of hiding that transformation. This connects to the wider Companion & Action platform framing: conversational interaction helps a person express intent, while the action layer remains reviewable and governed.',
     evidence: 'Live capture, grounding and voice-to-canvas interaction are not currently connected in Ase VOXFLOW.',
     href: '/company#research-threads',
     label: 'Read the research framing',
