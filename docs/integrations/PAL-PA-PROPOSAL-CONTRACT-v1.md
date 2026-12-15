@@ -190,3 +190,33 @@ Do not hand-maintain a divergent TypeScript copy of the PAL schema. Before imple
 The current PAL producer schema has a producer-supplied contentDigest field, but it does not calculate or cryptographically verify that digest. VOXFLOW must not trust it. The digest scope and canonicalization profile must be frozen, implemented and tested on both sides before any approval binding uses it.
 
 The proposed endpoint remains unimplemented. This alignment note is documentation only.
+
+
+## 12. Transport and API security research notes
+
+The transport-authentication mechanism is a deployment decision, not part of ActionProposalV1. Select it only after the actual hosting/network topology is known.
+
+Options to evaluate:
+- Workload identity or OAuth 2.0 client authentication with short-lived, audience-restricted credentials.
+- Mutual-TLS client authentication and certificate-bound tokens where the authorization infrastructure supports it (RFC 8705).
+- HTTP Message Signatures (RFC 9421) when end-to-end request-component integrity is needed across intermediaries.
+
+TLS remains required. A message signature does not replace authenticated identity, authorization, replay prevention, key rotation or application-level action binding. Do not invent a custom signing format.
+
+The adapter must specifically defend against the OWASP API Security risks relevant to this boundary:
+- API1 Broken Object Level Authorization: every proposal, evidence artifact, approval and resource reference is resolved within the authenticated tenant.
+- API2 Broken Authentication: the producer service is authenticated independently of payload claims.
+- API3 Broken Object Property Level Authorization: proposal fields cannot mass-assign tenant, actor, role, approval or execution properties.
+- API4 Unrestricted Resource Consumption: request size, nested JSON, arrays, batch counts, rate and downstream provider spend are bounded.
+- API5 Broken Function Level Authorization: capability/operation pairs are allowlisted and policy checked server-side.
+- API7 Server Side Request Forgery: never dereference arbitrary URLs or artifact URIs supplied by PAL.
+- API10 Unsafe Consumption of APIs: validate all provider and external-service responses before they affect workflow state.
+
+References:
+- OWASP API Security Top 10 (2023): https://owasp.org/API-Security/
+- OWASP API4 Unrestricted Resource Consumption: https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/
+- RFC 8705, OAuth 2.0 Mutual-TLS Client Authentication: https://www.rfc-editor.org/rfc/rfc8705
+- RFC 9421, HTTP Message Signatures: https://www.rfc-editor.org/rfc/rfc9421
+- JSON Schema Draft 2020-12: https://json-schema.org/draft/2020-12
+
+These references inform design requirements; they do not certify this implementation.
