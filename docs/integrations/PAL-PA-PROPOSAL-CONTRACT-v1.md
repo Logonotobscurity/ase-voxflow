@@ -107,7 +107,7 @@ Create a server-side approval record that binds:
 - expiry, revocation and consumed state;
 - idempotency key and audit correlation.
 
-Canonicalize the complete action deterministically (e.g. RFC 8785 JCS) before hashing. A signed short-lived service-to-service envelope may be used, but it does not replace the server-side record. Do not send a reusable approval bearer token to the browser.
+Canonicalize the complete, VOXFLOW-resolved action deterministically (e.g. RFC 8785 JCS) before hashing. Do not accept an authoritative digest supplied by PAL. A signed short-lived service-to-service envelope may be used, but it does not replace the server-side record. Do not send a reusable approval bearer token to the browser.
 
 At execution, re-resolve the operation, recompute the digest, compare it with the approved digest, re-check policy and preconditions, and atomically claim the approval before dispatch. Any material mutation requires new approval.
 
@@ -187,7 +187,7 @@ Consumer-side checks must include:
 
 Do not hand-maintain a divergent TypeScript copy of the PAL schema. Before implementing the endpoint, agree on the authoritative schema artifact and a reproducible release process for publishing it. A generated JSON Schema plus shared golden fixtures is preferred; producer and consumer validation libraries may differ, but must pass the same fixture suite.
 
-The current PAL producer schema has a producer-supplied contentDigest field, but it does not calculate or cryptographically verify that digest. VOXFLOW must not trust it. The digest scope and canonicalization profile must be frozen, implemented and tested on both sides before any approval binding uses it.
+The PAL producer schema intentionally carries no authoritative action digest. It carries only an idempotency key for correlation; VOXFLOW deduplicates using authenticated producer identity + proposal ID + immutable version. VOXFLOW computes the authoritative action digest only after trusted identity, resource resolution and policy-relevant defaults are applied. That digest is bound to the server-side approval record.
 
 The proposed endpoint remains unimplemented. This alignment note is documentation only.
 
