@@ -164,3 +164,29 @@ The integration must be implemented as a separate adapter and tested without wea
 - NIST SP 800-162 ABAC: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
 - SEAgent: https://arxiv.org/abs/2601.11893
 - Loopjacking: https://arxiv.org/abs/2609.21081
+
+
+## 11. PAL ActionProposalV1 contract alignment
+
+The producer-side Zod schema is maintained in the PAL repository at:
+- src/core/schemas/pal-pa-action-proposal-v1.ts
+- docs/PAL-PA-ACTION-PROPOSAL-V1.md
+
+The current schema version is 1.0.0. VOXFLOW must not treat successful producer-side validation as sufficient. The receiving adapter must independently validate the payload against a pinned copy or generated, versioned JSON Schema contract and apply the same cross-field invariants.
+
+Consumer-side checks must include:
+- strict schema version and unknown-field rejection;
+- producer identity from authenticated service credentials, not from the payload producer field alone;
+- tenant and actor resolution from verified request context;
+- recursive rejection of authority-bearing keys in action arguments, including normalized case, underscore and hyphen variants;
+- bounded request body size, JSON nesting, array and object sizes;
+- evidence-ID and artifact-provenance resolution;
+- expiry and duplicate proposal handling;
+- allowlisted capability and operation mapping;
+- current tenant/resource authorization and policy evaluation.
+
+Do not hand-maintain a divergent TypeScript copy of the PAL schema. Before implementing the endpoint, agree on the authoritative schema artifact and a reproducible release process for publishing it. A generated JSON Schema plus shared golden fixtures is preferred; producer and consumer validation libraries may differ, but must pass the same fixture suite.
+
+The current PAL producer schema has a producer-supplied contentDigest field, but it does not calculate or cryptographically verify that digest. VOXFLOW must not trust it. The digest scope and canonicalization profile must be frozen, implemented and tested on both sides before any approval binding uses it.
+
+The proposed endpoint remains unimplemented. This alignment note is documentation only.
